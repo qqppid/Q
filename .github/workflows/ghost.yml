@@ -1,0 +1,26 @@
+name: ghost-solve
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show python
+        run: python3 --version
+      - name: Run GHOST slide-attack exploit against the live service
+        run: |
+          set -o pipefail
+          python3 -u ghost_solve/solve_ghost.py \
+            --host host3.dreamhack.games --port 10123 \
+            --m 65536 --chunk 4096 --tries 60 2>&1 | tee out.log
+      - name: Extract flag
+        if: always()
+        run: |
+          echo "================ FLAG ================"
+          grep -a 'FLAG:' out.log | tail -n1 || echo "no FLAG line captured"
+          echo "====================================="
