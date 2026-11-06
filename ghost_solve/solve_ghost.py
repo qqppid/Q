@@ -306,17 +306,28 @@ def main():
     ap.add_argument('--local', action='store_true', help='run against in-process oracle')
     a = ap.parse_args()
     Remote.CHUNK = a.chunk
+    refused = 0
     for t in range(1, a.tries + 1):
         try:
             if one_attempt(a):
                 return
             print(f"[!] attempt {t} finished without flag; retrying on a fresh connection...")
+        except (ConnectionRefusedError, socket.gaierror) as e:
+            refused += 1
+            print(f"[!] attempt {t}: cannot connect to {a.host}:{a.port} ({type(e).__name__}: {e}).")
+            if refused >= 3:
+                print("\n[!!] The target port is refusing connections / host not found.")
+                print("     The Dreamhack challenge INSTANCE is almost certainly not running.")
+                print("     Start it on the challenge page and pass the fresh host/port:")
+                print("       python3 solve_ghost.py --host <HOST> --port <PORT>")
+                sys.exit(2)
+            time.sleep(2)
         except (EOFError, socket.timeout, ConnectionError, OSError) as e:
-            print(f"\n[!] attempt {t}: connection dropped ({type(e).__name__}: {e}).")
-            print("    (the server likely has a per-connection time/size limit) retrying fresh...")
+            print(f"\n[!] attempt {t}: mid-session disconnect ({type(e).__name__}: {e}); retrying fresh...")
+            time.sleep(1)
         if a.local:
             break
-    print("[!] all attempts exhausted.")
+    print("[!] all attempts exhausted without recovering the flag.")
     sys.exit(1)
 
 if __name__ == '__main__':
