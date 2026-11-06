@@ -1,0 +1,20 @@
+name: max_security_rand solve
+on:
+  push:
+    branches: [claude/laughing-ramanujan-wkjbhr]
+    paths: [max_security_rand/target.txt]
+  workflow_dispatch:
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run solver
+        run: |
+          read HOST PORT < max_security_rand/target.txt
+          echo "target: $HOST:$PORT"
+          python3 max_security_rand/solve.py "$HOST" "$PORT"
