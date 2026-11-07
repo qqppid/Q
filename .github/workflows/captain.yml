@@ -12,12 +12,12 @@ jobs:
       - name: Install frida
         shell: pwsh
         run: pip install frida==16.5.9 2>&1 | Select-Object -Last 2
-      - name: Run many frames, watch MessageBox
+      - name: Send WM_COMMAND(104) and observe
         working-directory: captain_hook
         shell: pwsh
-        run: python run_long.py
+        run: python send_cmd.py
       - uses: actions/upload-artifact@v4
         with:
-          name: captainhook-msgs
-          path: captain_hook/msgs.json
+          name: captainhook-cmd
+          path: captain_hook/cmd_result.json
           if-no-files-found: warn
