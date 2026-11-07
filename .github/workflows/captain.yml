@@ -9,14 +9,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run CaptainHook and screenshot
+      - name: Install frida
+        shell: pwsh
+        run: pip install frida==16.5.9 2>&1 | Select-Object -Last 3
+      - name: Hook GdipDrawLineI and capture segments
         working-directory: captain_hook
-        shell: powershell
-        run: ./capture.ps1
+        shell: pwsh
+        run: python capture_frida.py CaptainHook.exe
       - uses: actions/upload-artifact@v4
         with:
-          name: captainhook-shots
-          path: |
-            captain_hook/window.png
-            captain_hook/screen.png
+          name: captainhook-lines
+          path: captain_hook/lines.json
           if-no-files-found: warn
