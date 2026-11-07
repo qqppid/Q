@@ -12,12 +12,12 @@ jobs:
       - name: Install frida
         shell: pwsh
         run: pip install frida==16.5.9 2>&1 | Select-Object -Last 2
-      - name: Capture strokes across many repaints
+      - name: Run many frames, watch MessageBox
         working-directory: captain_hook
         shell: pwsh
-        run: python capture_repaint.py
+        run: python run_long.py
       - uses: actions/upload-artifact@v4
         with:
-          name: captainhook-repaint
-          path: captain_hook/repaint.json
+          name: captainhook-msgs
+          path: captain_hook/msgs.json
           if-no-files-found: warn
