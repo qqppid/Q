@@ -1,0 +1,22 @@
+name: captain-hook-shot
+on:
+  workflow_dispatch:
+  push:
+    branches: [ claude/choice-series-total-cases-vdhupt ]
+    paths: [ 'captain_hook/**', '.github/workflows/captain.yml' ]
+jobs:
+  shot:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run CaptainHook and screenshot
+        working-directory: captain_hook
+        shell: pwsh
+        run: ./capture.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captainhook-shots
+          path: |
+            captain_hook/window.png
+            captain_hook/screen.png
+          if-no-files-found: warn
