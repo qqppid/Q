@@ -1,0 +1,16 @@
+name: solve-boss-rush
+on:
+  push:
+    branches: [ claude/choice-series-total-cases-vdhupt ]
+    paths: [ '.github/workflows/solve.yml', 'boss_rush/**' ]
+  workflow_dispatch:
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Play the remote service and capture the flag
+        run: |
+          python3 boss_rush/solve.py host3.dreamhack.games 21144 | tee out.txt
+          echo "----- grep -----"
+          grep -aoE 'DH\{[^}]*\}' out.txt || echo "no DH{} found"
