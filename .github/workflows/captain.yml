@@ -12,12 +12,12 @@ jobs:
       - name: Install frida
         shell: pwsh
         run: pip install frida==16.5.9 2>&1 | Select-Object -Last 2
-      - name: Scan process memory for the flag
+      - name: Capture strokes across many repaints
         working-directory: captain_hook
         shell: pwsh
-        run: python scan_mem.py
+        run: python capture_repaint.py
       - uses: actions/upload-artifact@v4
         with:
-          name: captainhook-memhits
-          path: captain_hook/mem_hits.json
+          name: captainhook-repaint
+          path: captain_hook/repaint.json
           if-no-files-found: warn
