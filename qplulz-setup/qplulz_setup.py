@@ -361,7 +361,7 @@ def provision(args):
         if cat["access"] == "member" and not gated:
             cat_ow = []
         cat_id = upsert(dict(name=cat["name"], permission_overwrites=cat_ow), CATEGORY, None)
-        layout_positions.append(dict(id=cat_id, position=ci, parent_id=None))
+        layout_positions.append(dict(id=cat_id, position=ci))
         for chi, ch in enumerate(cat["channels"]):
             voice = ch.get("type") == "voice"
             access = ch.get("access", cat["access"])
@@ -370,7 +370,7 @@ def provision(args):
             if not voice and ch.get("topic"):
                 payload["topic"] = ch["topic"]
             ch_id = upsert(payload, VOICE if voice else TEXT, cat_id)
-            layout_positions.append(dict(id=ch_id, position=chi, parent_id=cat_id))
+            layout_positions.append(dict(id=ch_id, position=chi))
             if ch.get("seed"):
                 channel_ids[ch["seed"]] = ch_id
 
