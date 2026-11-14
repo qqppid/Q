@@ -1,0 +1,30 @@
+name: main-ctf solver
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/gifted-planck-q6slzz]
+    paths: ['main-ctf/**', '.github/workflows/main-ctf.yml']
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pycryptosat
+      - name: Solve slice
+        working-directory: main-ctf
+        run: |
+          python solve_sat.py --bits 4 --index ${{ matrix.index }} --threads "$(nproc)" | tee out.txt
+          if [ -f result.txt ]; then echo "## $(cat result.txt)" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: slice-${{ matrix.index }}
+          path: main-ctf/out.txt
