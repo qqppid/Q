@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # rePr solver.  usage: solve.py <p>            -> prints m
-#               solve.py <host> <port>      -> talks to the server (needs pwntools)
+#               solve.py <host> <port>      -> talks to the server (plain socket)
 import sys, random, string
 from fpylll import IntegerMatrix, LLL, BKZ, CVP
 from Crypto.Util.number import bytes_to_long
@@ -86,9 +86,17 @@ if __name__ == "__main__":
     if len(sys.argv) == 2:
         print(solve(int(sys.argv[1])))
     else:
-        from pwn import remote
-        io = remote(sys.argv[1], int(sys.argv[2]))
-        io.recvuntil(b"p = ")
-        p = int(io.recvline())
-        io.sendlineafter(b"m = ", solve(p).encode())
-        print(io.recvall(timeout=5).decode())
+        import socket, re
+        io = socket.create_connection((sys.argv[1], int(sys.argv[2])))
+        buf = b""
+        while b"m = " not in buf:
+            buf += io.recv(4096)
+        p = int(re.search(rb"p = (\d+)", buf).group(1))
+        io.sendall(solve(p).encode() + b"\n")
+        io.settimeout(10)
+        try:
+            while (d := io.recv(4096)):
+                sys.stdout.write(d.decode(errors="replace"))
+        except OSError:
+            pass
+        print()
