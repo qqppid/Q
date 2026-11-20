@@ -23,15 +23,22 @@ jobs:
           cd mcnie
           gcc --version | head -1
           python3 --version
-          # solver.c auto-compiles inside exploit.py
-          python3 exploit.py "$HOST" "$PORT" | tee ../out.txt || true
-          echo "===================="
+          # exploit.py auto-compiles solver.c; full transcript kept on the runner only
+          python3 exploit.py "$HOST" "$PORT" > ../out.txt 2>&1 || true
           FLAG=$(grep -oE 'DH\{[^}]*\}' ../out.txt | head -1 || true)
+          echo "::add-mask::$FLAG"
+          printf '%s' "$FLAG" > ../flag.txt
           if [ -n "$FLAG" ]; then
-            echo "FLAG_B64=$(printf '%s' "$FLAG" | base64 -w0)"
-            echo "flag captured OK"
+            echo "flag captured OK (value masked; see 'flag' artifact)"
           else
-            echo "NO FLAG FOUND"
+            echo "NO FLAG FOUND -- transcript tail:"
             tail -40 ../out.txt
             exit 1
           fi
+      - name: Upload flag artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flag
+          path: flag.txt
+          retention-days: 1
