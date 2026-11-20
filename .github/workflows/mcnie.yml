@@ -1,0 +1,37 @@
+name: mcnie-flag
+
+on:
+  push:
+    branches: [claude/wonderful-franklin-ga9sjk]
+    paths:
+      - 'mcnie/**'
+      - '.github/workflows/mcnie.yml'
+  workflow_dispatch:
+
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run McNie exploit against the live server
+        env:
+          HOST: host3.dreamhack.games
+          PORT: "21537"
+        run: |
+          set -o pipefail
+          cd mcnie
+          gcc --version | head -1
+          python3 --version
+          # solver.c auto-compiles inside exploit.py
+          python3 exploit.py "$HOST" "$PORT" | tee ../out.txt || true
+          echo "===================="
+          FLAG=$(grep -oE 'DH\{[^}]*\}' ../out.txt | head -1 || true)
+          if [ -n "$FLAG" ]; then
+            echo "FLAG_B64=$(printf '%s' "$FLAG" | base64 -w0)"
+            echo "flag captured OK"
+          else
+            echo "NO FLAG FOUND"
+            tail -40 ../out.txt
+            exit 1
+          fi
