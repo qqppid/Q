@@ -1,6 +1,11 @@
 name: pocket-calculator CTF runner
 
 on:
+  push:
+    branches: [claude/determined-fermat-q5yfc5]
+    paths:
+      - ".github/workflows/pocket-calculator.yml"
+      - "ctf/**"
   workflow_dispatch:
     inputs:
       commands_file:
@@ -57,7 +62,7 @@ jobs:
 
       - name: Wait for guest service on :1337
         run: |
-          timeout "${{ inputs.boot_timeout }}" bash -c '
+          timeout "${{ inputs.boot_timeout || '120' }}" bash -c '
             until nc -z 127.0.0.1 1337; do
               sleep 2
               echo "...still waiting..."
@@ -71,7 +76,7 @@ jobs:
 
       - name: Run interaction script
         run: |
-          python3 ctf/interact.py "${{ inputs.commands_file }}"
+          python3 ctf/interact.py "${{ inputs.commands_file || 'ctf/commands.txt' }}"
 
       - name: Dump qemu/guest console log
         if: always()
