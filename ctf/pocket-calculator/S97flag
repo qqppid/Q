@@ -1,0 +1,5 @@
+#!/bin/sh
+
+cat /dev/sdb > /flag.txt
+chown root:root /flag.txt
+chmod 0444 /flag.txt

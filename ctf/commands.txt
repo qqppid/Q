@@ -1,0 +1,20 @@
+# Initial recon pass: exercise every documented command once.
+rpn
+1
+print
+2
+print
+enter
+print
+roll
+print
+swap
+print
++
+print
+alg
+12 + 3
+print
+20 - 7
+print
+quit

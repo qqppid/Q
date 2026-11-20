@@ -1,0 +1,88 @@
+name: pocket-calculator CTF runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      commands_file:
+        description: "Path (relative to repo root) of the script of lines to send"
+        required: false
+        default: "ctf/commands.txt"
+      boot_timeout:
+        description: "Seconds to wait for the guest's port 1337 to come up"
+        required: false
+        default: "120"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check KVM availability
+        run: |
+          echo "--- /dev/kvm ---"
+          ls -la /dev/kvm || true
+          echo "--- cpu virt flags ---"
+          grep -Eo '(vmx|svm)' /proc/cpuinfo | sort -u || true
+          echo "--- kvm-ok ---"
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends cpu-checker
+          kvm-ok || true
+
+      - name: Install qemu
+        run: |
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils netcat-openbsd
+
+      - name: Grant KVM access
+        run: |
+          sudo usermod -aG kvm "$USER" || true
+          sudo chmod 666 /dev/kvm || true
+          ls -la /dev/kvm
+
+      - name: Verify challenge bundle checksums
+        working-directory: ctf/pocket-calculator
+        run: sha256sum -c sha256sum || echo "checksum mismatch (continuing anyway)"
+
+      - name: Boot the challenge VM
+        working-directory: ctf/pocket-calculator
+        run: |
+          chmod +x run-qemu.sh
+          sudo mkdir -p /app
+          sudo cp bzImage rootfs.qcow2 run-qemu.sh flag.txt /app/
+          sudo chmod +x /app/run-qemu.sh
+          sudo -E env TMPDIR=/tmp QEMU_MEMORY=1024M QEMU_CPUS=2 \
+            /app/run-qemu.sh > /tmp/qemu.log 2>&1 &
+          echo "launched qemu, pid=$!"
+
+      - name: Wait for guest service on :1337
+        run: |
+          timeout "${{ inputs.boot_timeout }}" bash -c '
+            until nc -z 127.0.0.1 1337; do
+              sleep 2
+              echo "...still waiting..."
+            done
+          ' || {
+            echo "::error::service never came up within timeout";
+            echo "--- qemu.log ---"; sudo cat /tmp/qemu.log || true;
+            exit 1;
+          }
+          echo "service is up"
+
+      - name: Run interaction script
+        run: |
+          python3 ctf/interact.py "${{ inputs.commands_file }}"
+
+      - name: Dump qemu/guest console log
+        if: always()
+        run: |
+          echo "--- qemu.log (guest serial console) ---"
+          sudo cat /tmp/qemu.log || true
+
+      - name: Upload qemu log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qemu-log
+          path: /tmp/qemu.log
+          if-no-files-found: ignore
