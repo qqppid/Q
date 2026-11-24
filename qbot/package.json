@@ -1,0 +1,13 @@
+{
+  "name": "qbot",
+  "version": "1.0.0",
+  "description": "Discord bot that talks to its owner via the Claude Code CLI (headless) and optionally watches @everyone pings",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": { "start": "node index.js" },
+  "engines": { "node": ">=18.17" },
+  "dependencies": {
+    "@anthropic-ai/claude-code": "latest",
+    "discord.js": "^14.16.3"
+  }
+}
