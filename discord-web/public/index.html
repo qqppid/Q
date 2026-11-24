@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q? Chat</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1b1d22;--card:#fff;--line:#e2e4e8;--accent:#5865f2}
+@media (prefers-color-scheme: dark){:root{--bg:#111318;--fg:#e8eaf0;--card:#1a1d24;--line:#2a2e38;--accent:#7983f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,sans-serif}
+[hidden]{display:none!important}
+#login{display:grid;place-items:center;height:100dvh;padding:0 16px}
+#login form{display:flex;flex-direction:column;gap:10px;width:min(320px,100%)}
+#login h1{margin:0 0 6px;font-size:20px}
+#login-err{color:#e5484d;margin:0;min-height:1.2em;font-size:13px}
+#app{display:flex;flex-direction:column;height:100dvh}
+header{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+select{flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+input{padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;min-width:0}
+button{padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:12px 16px}
+.msg{padding:6px 0;word-break:break-word;white-space:pre-wrap}
+.msg.bot b{color:var(--accent)}
+#send-form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--card)}
+#send-form input{flex:1}
+@media (max-width:480px){header{padding:10px 12px}#msgs{padding:10px 12px}#send-form{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <form id="login-form">
+    <h1>Q? Chat</h1>
+    <input id="pw" type="password" placeholder="password" autocomplete="current-password" required>
+    <button type="submit">로그인</button>
+    <p id="login-err"></p>
+  </form>
+</div>
+<div id="app" hidden>
+  <header>
+    <select id="channel" aria-label="channel"></select>
+    <button id="logout" type="button">로그아웃</button>
+  </header>
+  <main id="msgs"></main>
+  <form id="send-form">
+    <input id="text" placeholder="메시지 보내기" maxlength="2000" autocomplete="off">
+    <button type="submit">보내기</button>
+  </form>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+let channel = null;
+let timer = null;
+
+function showLogin() { $('#login').hidden = false; $('#app').hidden = true; clearInterval(timer); }
+function showApp() { $('#login').hidden = true; $('#app').hidden = false; }
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
+  if (r.status === 401) { showLogin(); throw new Error('login'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || String(r.status));
+  return j;
+}
+
+async function start() {
+  const chans = await api('/api/channels');
+  const sel = $('#channel');
+  sel.innerHTML = '';
+  for (const c of chans) {
+    const o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = '#' + c.name;
+    sel.appendChild(o);
+  }
+  showApp();
+  sel.onchange = () => { channel = sel.value; load(); };
+  channel = sel.value || null;
+  load();
+  clearInterval(timer);
+  timer = setInterval(load, 5000);
+}
+
+async function load() {
+  if (!channel) return;
+  try {
+    const msgs = await api('/api/messages?channel=' + encodeURIComponent(channel));
+    const box = $('#msgs');
+    const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 40;
+    box.textContent = '';
+    for (const m of msgs) {
+      const row = document.createElement('div');
+      row.className = 'msg' + (m.bot ? ' bot' : '');
+      const who = document.createElement('b');
+      who.textContent = m.author + '  ';
+      const body = document.createElement('span');
+      body.textContent = m.content || '[no text]';
+      row.append(who, body);
+      box.appendChild(row);
+    }
+    if (atBottom) box.scrollTop = box.scrollHeight;
+  } catch (e) { /* transient errors: keep polling */ }
+}
+
+$('#login-form').onsubmit = async (e) => {
+  e.preventDefault();
+  $('#login-err').textContent = '';
+  try {
+    await api('/api/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) });
+    $('#pw').value = '';
+    await start();
+  } catch (err) {
+    if (err.message !== 'login') $('#login-err').textContent = '비밀번호가 틀렸어';
+    else $('#login-err').textContent = '비밀번호가 틀렸어';
+  }
+};
+
+$('#send-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const input = $('#text');
+  const content = input.value.trim();
+  if (!content || !channel) return;
+  input.value = '';
+  try {
+    await api('/api/send', { method: 'POST', body: JSON.stringify({ channel, content }) });
+    await load();
+  } catch (err) {
+    alert('전송 실패: ' + err.message);
+    input.value = content;
+  }
+};
+
+$('#logout').onclick = async () => {
+  await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+  showLogin();
+};
+
+start().catch(() => showLogin());
+</script>
+</body>
+</html>

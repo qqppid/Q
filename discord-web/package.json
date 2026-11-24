@@ -1,0 +1,6 @@
+{
+  "name": "discord-web",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18.17" }
+}
