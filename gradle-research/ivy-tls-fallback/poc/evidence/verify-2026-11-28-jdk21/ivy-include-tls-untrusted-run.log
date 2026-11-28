@@ -1,0 +1,1073 @@
+2026-11-28T10:01:17.618+0000 [INFO] [org.gradle.internal.nativeintegration.services.NativeServices] Initialized native services in: <WORKDIR>/ivy-include-tls-untrusted-gradle-home/native
+2026-11-28T10:01:17.648+0000 [INFO] [org.gradle.internal.nativeintegration.services.NativeServices] Initialized jansi services in: <WORKDIR>/ivy-include-tls-untrusted-gradle-home/native
+2026-11-28T10:01:17.676+0000 [LIFECYCLE] [org.gradle.launcher.cli.WelcomeMessageAction] 
+2026-11-28T10:01:17.676+0000 [LIFECYCLE] [org.gradle.launcher.cli.WelcomeMessageAction] Welcome to Gradle 9.9.2!
+2026-11-28T10:01:17.678+0000 [LIFECYCLE] [org.gradle.launcher.cli.WelcomeMessageAction] 
+2026-11-28T10:01:17.678+0000 [LIFECYCLE] [org.gradle.launcher.cli.WelcomeMessageAction] Here are the highlights of this release:
+2026-11-28T10:01:17.678+0000 [LIFECYCLE] [org.gradle.launcher.cli.WelcomeMessageAction]  - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+2026-11-28T10:01:17.678+0000 [LIFECYCLE] [org.gradle.launcher.cli.WelcomeMessageAction] 
+2026-11-28T10:01:17.678+0000 [LIFECYCLE] [org.gradle.launcher.cli.WelcomeMessageAction] For more details see https://docs.gradle.org/9.9.2/release-notes.html
+2026-11-28T10:01:17.678+0000 [LIFECYCLE] [org.gradle.launcher.cli.WelcomeMessageAction] 
+2026-11-28T10:01:17.679+0000 [LIFECYCLE] [org.gradle.launcher.cli.DebugLoggerWarningAction] 
+#############################################################################
+   WARNING WARNING WARNING WARNING WARNING WARNING WARNING WARNING WARNING
+
+   Debug level logging will leak security sensitive information!
+
+   For more details, please refer to https://docs.gradle.org/9.9.2/userguide/logging.html#sec:debug_security in the Gradle documentation.
+#############################################################################
+
+2026-11-28T10:01:17.746+0000 [INFO] [org.gradle.launcher.cli.BuildActionsFactory] The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+
+2026-11-28T10:01:17.761+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface eth0
+2026-11-28T10:01:17.761+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-11-28T10:01:17.761+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /192.0.2.2
+2026-11-28T10:01:17.761+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface lo
+2026-11-28T10:01:17.761+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? true
+2026-11-28T10:01:17.761+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding loopback address /127.0.0.1
+2026-11-28T10:01:17.788+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for metadata, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/jvms/metadata.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@dbd8e44
+2026-11-28T10:01:17.809+0000 [LIFECYCLE] [org.gradle.launcher.daemon.client.SingleUseDaemonClient] To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-11-28T10:01:17.813+0000 [DEBUG] [org.gradle.launcher.daemon.client.DefaultDaemonStarter] Using daemon args: [/usr/lib/jvm/java-21-openjdk-amd64/bin/java, --add-opens=java.base/java.lang=ALL-UNNAMED, --add-opens=java.base/java.lang.invoke=ALL-UNNAMED, --add-opens=java.base/java.util=ALL-UNNAMED, --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED, --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED, --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED, --add-opens=java.base/java.nio.charset=ALL-UNNAMED, --add-opens=java.base/java.net=ALL-UNNAMED, --add-opens=java.base/java.util.concurrent=ALL-UNNAMED, --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED, --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED, --add-opens=java.base/java.time=ALL-UNNAMED, -XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=UTF-8, -Djavax.net.ssl.trustStore=<WORKDIR>/truststore.p12, -Djavax.net.ssl.trustStorePassword=changeit, -Duser.country=US, -Duser.language=en, -Duser.variant, -cp, <WORKDIR>/gradle-9.9.2/lib/gradle-daemon-main-9.9.2.jar, -javaagent:<WORKDIR>/gradle-9.9.2/lib/agents/gradle-instrumentation-agent-9.9.2.jar]
+2026-11-28T10:01:17.816+0000 [DEBUG] [org.gradle.launcher.daemon.client.DefaultDaemonStarter] Starting daemon process: workingDir = <WORKDIR>/ivy-include-tls-untrusted-gradle-home/daemon/9.9.2, daemonArgs: [/usr/lib/jvm/java-21-openjdk-amd64/bin/java, --add-opens=java.base/java.lang=ALL-UNNAMED, --add-opens=java.base/java.lang.invoke=ALL-UNNAMED, --add-opens=java.base/java.util=ALL-UNNAMED, --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED, --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED, --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED, --add-opens=java.base/java.nio.charset=ALL-UNNAMED, --add-opens=java.base/java.net=ALL-UNNAMED, --add-opens=java.base/java.util.concurrent=ALL-UNNAMED, --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED, --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED, --add-opens=java.base/java.time=ALL-UNNAMED, -XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=UTF-8, -Djavax.net.ssl.trustStore=<WORKDIR>/truststore.p12, -Djavax.net.ssl.trustStorePassword=changeit, -Duser.country=US, -Duser.language=en, -Duser.variant, -cp, <WORKDIR>/gradle-9.9.2/lib/gradle-daemon-main-9.9.2.jar, -javaagent:<WORKDIR>/gradle-9.9.2/lib/agents/gradle-instrumentation-agent-9.9.2.jar, org.gradle.launcher.daemon.bootstrap.GradleDaemon, 9.9.2]
+2026-11-28T10:01:17.823+0000 [INFO] [org.gradle.process.internal.DefaultExecHandle] Starting process 'Gradle build daemon'. Working directory: <WORKDIR>/ivy-include-tls-untrusted-gradle-home/daemon/9.9.2 Command: /usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -XX:MaxMetaspaceSize=384m -XX:+HeapDumpOnOutOfMemoryError -Xms256m -Xmx512m -Dfile.encoding=UTF-8 -Djavax.net.ssl.trustStore=<WORKDIR>/truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit -Duser.country=US -Duser.language=en -Duser.variant -cp <WORKDIR>/gradle-9.9.2/lib/gradle-daemon-main-9.9.2.jar -javaagent:<WORKDIR>/gradle-9.9.2/lib/agents/gradle-instrumentation-agent-9.9.2.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.9.2
+2026-11-28T10:01:17.823+0000 [DEBUG] [org.gradle.process.internal.DefaultExecHandle] Changing state to: STARTING
+2026-11-28T10:01:17.825+0000 [DEBUG] [org.gradle.process.internal.DefaultExecHandle] Waiting until process started: Gradle build daemon.
+2026-11-28T10:01:17.834+0000 [DEBUG] [org.gradle.process.internal.DefaultExecHandle] Changing state to: STARTED
+2026-11-28T10:01:17.834+0000 [DEBUG] [org.gradle.process.internal.ExecHandleRunner] waiting until streams are handled...
+2026-11-28T10:01:17.834+0000 [INFO] [org.gradle.process.internal.DefaultExecHandle] Successfully started process 'Gradle build daemon'
+2026-11-28T10:01:17.834+0000 [DEBUG] [org.gradle.launcher.daemon.client.DefaultDaemonStarter] Gradle daemon process is starting. Waiting for the daemon to detach...
+2026-11-28T10:01:17.836+0000 [DEBUG] [org.gradle.launcher.daemon.startup.DaemonStartupCommunication] Daemon output: Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=<WORKDIR>/truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit
+2026-11-28T10:01:17.836+0000 [DEBUG] [org.gradle.launcher.daemon.startup.DaemonStartupCommunication] Daemon output: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+2026-11-28T10:01:18.399+0000 [DEBUG] [org.gradle.launcher.daemon.startup.DaemonStartupCommunication] Daemon output: Daemon started. About to close the streams. Daemon details: 84353433a564383361373432382d386161342d343666322d616535662d3731306638373562346531616c63eef75c7041efa4527d55fbe992f30000a3a101047f000001d9022f746d702f636c617564652d302f2d686f6d652d757365722d512f65306137343830382d626564382d353166662d613437372d3336383664366637323431642f736372617463687061642f706f635f72756e2f6976792d696e636c7564652d746c732d756e747275737465642d677261646c652d686f6d652f6461656d6f6e2f392e392e322f6461656d6f6e2d3534332e6f75742e6c6f67
+2026-11-28T10:01:18.402+0000 [DEBUG] [org.gradle.process.internal.DefaultExecHandle] Changing state to: DETACHED
+2026-11-28T10:01:18.402+0000 [DEBUG] [org.gradle.process.internal.DefaultExecHandle] Process 'Gradle build daemon' finished with exit value 0 (state: DETACHED)
+2026-11-28T10:01:18.402+0000 [DEBUG] [org.gradle.launcher.daemon.client.DefaultDaemonStarter] Gradle daemon process is now detached.
+2026-11-28T10:01:18.403+0000 [INFO] [org.gradle.launcher.daemon.client.DefaultDaemonStarter] An attempt to start the daemon took 0.586 secs.
+2026-11-28T10:01:18.404+0000 [DEBUG] [org.gradle.launcher.daemon.client.DefaultDaemonConnector] Started Gradle daemon DaemonStartupInfo{pid=543, uid=d83a7428-8aa4-46f2-ae5f-710f875b4e1a, address=[6c63eef7-5c70-41ef-a452-7d55fbe992f3 port:41889, addresses:[/127.0.0.1]], diagnostics={pid=543, daemonLog=<WORKDIR>/ivy-include-tls-untrusted-gradle-home/daemon/9.9.2/daemon-543.out.log}}
+2026-11-28T10:01:18.406+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire shared lock on daemon addresses registry.
+2026-11-28T10:01:18.407+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-11-28T10:01:18.408+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-11-28T10:01:18.409+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.TcpOutgoingConnector] Attempting to connect to [6c63eef7-5c70-41ef-a452-7d55fbe992f3 port:41889, addresses:[/127.0.0.1]].
+2026-11-28T10:01:18.409+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.TcpOutgoingConnector] Trying to connect to address /127.0.0.1.
+2026-11-28T10:01:18.414+0000 [DEBUG] [org.gradle.internal.remote.internal.inet.TcpOutgoingConnector] Connected to address /127.0.0.1:41889.
+2026-11-28T10:01:18.416+0000 [DEBUG] [org.gradle.launcher.daemon.client.DaemonClient] Connected to daemon DaemonInfo{pid=543, address=[6c63eef7-5c70-41ef-a452-7d55fbe992f3 port:41889, addresses:[/127.0.0.1]], state=Busy, lastBusy=1795860078394, context=DefaultDaemonContext[uid=d83a7428-8aa4-46f2-ae5f-710f875b4e1a,javaHome=/usr/lib/jvm/java-21-openjdk-amd64,javaVersion=21,javaVendor=Ubuntu,daemonRegistryDir=<WORKDIR>/truststore.p12,-Djavax.net.ssl.trustStorePassword=changeit,-Duser.country=US,-Duser.language=en,-Duser.variant]}. Dispatching request Build{id=0ea23d66-e443-4c92-9c48-b0e831a35117, currentDir=<WORKDIR>/ivy-include-tls-untrusted-project}.
+2026-11-28T10:01:18.416+0000 [DEBUG] [org.gradle.launcher.daemon.client.DaemonClientConnection] thread 1: dispatching class org.gradle.launcher.daemon.protocol.Build
+2026-11-28T10:01:18.438+0000 [DEBUG] [org.gradle.launcher.daemon.client.DaemonClient] Received result org.gradle.launcher.daemon.protocol.BuildStarted@183e8023 from daemon DaemonInfo{pid=543, address=[6c63eef7-5c70-41ef-a452-7d55fbe992f3 port:41889, addresses:[/127.0.0.1]], state=Busy, lastBusy=1795860078394, context=DefaultDaemonContext[uid=d83a7428-8aa4-46f2-ae5f-710f875b4e1a,javaHome=/usr/lib/jvm/java-21-openjdk-amd64,javaVersion=21,javaVendor=Ubuntu,daemonRegistryDir=<WORKDIR>/truststore.p12,-Djavax.net.ssl.trustStorePassword=changeit,-Duser.country=US,-Duser.language=en,-Duser.variant]} (build should be starting).
+2026-11-28T10:01:18.439+0000 [INFO] [org.gradle.launcher.daemon.server.exec.LogToClient] The client will now receive all logging from the daemon (pid: 543). The daemon log file: <WORKDIR>/ivy-include-tls-untrusted-gradle-home/daemon/9.9.2/daemon-543.out.log
+2026-11-28T10:01:18.441+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.ApplyClientEnvironmentVariables] Configuring env variables: [PATH, CHROMIUM_WEBGL_RENDERER_FIRST, UV_NATIVE_TLS, NO_PROXY, CCR_UPSTREAM_PROXY_ENABLED, ELECTRON_GET_USE_PROXY, CLOUDSDK_PROXY_PORT, NIX_PROFILES, GLOBAL_AGENT_NO_PROXY, GCM_INTERACTIVE, CLAUDE_CODE_WORKER_EPOCH, PIP_CERT, COREPACK_ENABLE_AUTO_PIN, INCLUDE_MODE, CLAUDE_CODE_GZIP_REQUEST_BODIES, SWAP_SERVER_CERT, HTTPLIB2_CA_CERTS, CCR_AGENT_PROXY_CA_WATCH_ENABLED, PWD, CLAUDE_CODE_VERSION, CLAUDE_CODE_CHROME_SIDE_PANEL, MAX_THINKING_TOKENS, CLAUDE_CODE_SYNC_SKILLS, MCP_TOOL_TIMEOUT, CCR_OTLP_METRICS_INTERVAL_S, TRACEPARENT, CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES, CLAUDE_EFFORT, NoDefaultCurrentDirectoryInExePath, GIT_SSL_CAINFO, GRPC_DEFAULT_SSL_ROOTS_FILE_PATH, CLAUDE_CODE_REMOTE_SEND_KEEPALIVES, CLAUDE_CODE_ARTIFACT_MULTI_FILE, ANTHROPIC_BASE_URL, LC_CTYPE, NIX_SSL_CERT_FILE, SHLVL, IS_SANDBOX, RUST_BACKTRACE, CCR_ASYNC_REGISTER_WORKER, CLAUDE_AUTOCOMPACT_PCT_OVERRIDE, CLAUDE_ENABLE_STREAM_WATCHDOG, USE_SHTTP_MCP, JAVA_HOME, GIT_EDITOR, TERM, CCR_SPAWN_TIMESTAMP_MS, GRADLE_HOME, CLOUDSDK_PROXY_TYPE, CLAUDE_CODE_MESSAGING_TOKEN, CCR_SETUP_SCRIPT_FAILURE_CONTINUES, BUN_FEATURE_FLAG_DISABLE_STANDALONE_MADVISE, GRADLE_USER_HOME, AWS_ACCESS_KEY_ID, CLAUDE_CODE_TEE_SDK_STDOUT, CLAUDE_CODE_SESSION_ID, JAVA_TOOL_OPTIONS, HTTPS_PROXY, PIP_CONFIG_FILE, NODE_EXTRA_CA_CERTS, DENO_TLS_CA_STORE, CCR_ENABLE_TRACING, CLAUDE_CODE_ARTIFACT_TYPE_CLOUD_CREATE, CLAUDE_CODE_SESSION_ATTENDED, MATPLOTLIBRC, CLAUDE_CODE_ACCOUNT_UUID, ENVRUNNER_SKIP_ACK, _, CLAUDE_CODE_DISABLE_BUILTIN_ANTMCP, CLAUDE_CODE_EXECPATH, GH_NO_UPDATE_NOTIFIER, GIT_CONFIG_KEY_1, no_proxy, GIT_CONFIG_KEY_0, SSL_CERT_FILE, CCR_PRELOAD_CLAUDE, CLAUDE_PID, GIT_CONFIG_KEY_2, PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD, RBENV_ROOT, CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST, MCP_CONNECTION_NONBLOCKING, DENO_CERT, USE_BUILTIN_RIPGREP, CLAUDE_ADDITIONAL_DIRECTORIES, CLAUDE_CODE_ELEGANT_MEADOW, CLAUDE_CODE_REMOTE_SESSION_ID, PYTHONUNBUFFERED, CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD, CLOUDSDK_PROXY_ADDRESS, CLAUDE_CODE_DEBUG, CLAUDE_CODE_ENVIRONMENT_RUNNER_VERSION, CCR_SESSION_PROFILE, CCR_AUTO_MODE_USER_ENV_KEYS_FACT, CHROME_PATH, YARN_HTTPS_PROXY, https_proxy, XDG_DATA_DIRS, CLAUDE_CODE_POST_FOR_SESSION_INGRESS_V2, CLAUDE_CODE_CONFIG_WATCH_EVENTS, AWS_SECRET_ACCESS_KEY, CLAUDE_CODE_HOSTED_DESKTOP, CLAUDE_CODE_ARTIFACT_TYPE_CATALOG, CLAUDE_CODE_ORGANIZATION_UUID, GIT_CONFIG_COUNT, CLAUDE_CODE_BASE_REF, SKIP_PLUGIN_MARKETPLACE, BUN_OPTIONS, CLOUDSDK_AUTH_ACCESS_TOKEN, FSSPEC_GCS, GLOBAL_AGENT_HTTPS_PROXY, CLAUDE_CODE_ENTRYPOINT, CLAUDECODE, RUSTUP_HOME, CLAUDE_CODE_SYNC_SESSION_REFS, npm_config_https_proxy, GIT_CONFIG_VALUE_0, PUPPETEER_EXECUTABLE_PATH, GIT_CONFIG_VALUE_1, GIT_CONFIG_VALUE_2, GIT_ASKPASS, ENV_MANAGER_ENABLE_DIAG_LOGS, CHROME_BIN, CURL_CA_BUNDLE, CCR_AGENT_PROXY_ENABLED, ANGLE_FEATURE_OVERRIDES_ENABLED, AWS_CA_BUNDLE, SHELL, __ETC_PROFILE_NIX_SOURCED, BUN_TLS_EXTRA_DISTRUSTED_KEYS, npm_config_noproxy, CLAUDE_CODE_CHILD_NOTES_DIR, CHROMIUM_WEBGL_RENDERER, REQUESTS_CA_BUNDLE, GITHUB_TOKEN, GIT_TERMINAL_PROMPT, AI_AGENT, NPM_CONFIG_USERCONFIG, OLDPWD, BUN_INSTALL, CLAUDE_CODE_MCP_NO_REDIAL_AFTER_POLICY_REFUSAL, TMPDIR, CLAUDE_CODE_CONTAINER_ID, ORT_DISABLE_TELEMETRY, CLAUDE_CODE_ARTIFACT_ASSETS, DEBIAN_FRONTEND, SESSION_INGRESS_URL, CLAUDE_CODE_MCP_ALWAYS_LOAD_JOIN_BEFORE_INPUT, _JAVA_OPTIONS, HEX_CACERTS_PATH, CLAUDE_CODE_JIT_POLICY_AFTER_STARTUP, CLAUDE_CODE_REMOTE_ENVIRONMENT_TYPE, CLAUDE_CODE_REMOTE_HERMETIC_MODE, SBX_TELEMETRY_SOCKET, NODE_OPTIONS, YARN_NETWORK_CONCURRENCY, CCR_DIAG_FLUSH_INTERVAL_S, CLAUDE_CODE_USER_EMAIL, RUN_BOTH, CLAUDE_CODE_USE_CCR_V2, CLAUDE_CODE_CCR_EVENT_FLUSH_POLICY, CLAUDE_CODE_ARTIFACT_DB, CARGO_HTTP_CAINFO, NODE_PATH, CLAUDE_CODE_CHILD_SESSION, PLAYWRIGHT_BROWSERS_PATH, CLAUDE_CODE_REMOTE, CLAUDE_CODE_DIAGNOSTICS_FILE, DOCKER_HTTPS_PROXY, CLAUDE_SESSION_INGRESS_TOKEN_FILE, CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH, CLAUDE_CODE_ARTIFACT_TYPES, CLAUDE_CODE_BG_TASKS_REPORT_RUNNING, DOCUMENTS_MCP_SCRATCH_ROOT, CLAUDE_CODE_MESSAGING_SOCKET, CCR_EGRESS_GATEWAY_ENABLED, CLAUDE_CODE_REMOTE_SDK_URL, GH_TOKEN, CLAUDE_AFTER_LAST_COMPACT, CLAUDE_CODE_HOLD_UNANSWERED_PARKED_PERMISSION, CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE, SWIFTSHADER_THREADS, TEMP, CLAUDE_CODE_SYNC_PLUGINS, TMP, DISABLE_AUTOUPDATER, CLAUDE_CODE_LAUNCH_FOLDER_PLUGINS_TRUSTED, CLAUDE_CODE_PROXY_RESOLVES_HOSTS, CLAUDE_AUTO_BACKGROUND_TASKS, HOME]
+2026-11-28T10:01:18.450+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.RequestStopIfSingleUsedDaemon] Requesting daemon stop after processing Build{id=0ea23d66-e443-4c92-9c48-b0e831a35117, currentDir=<WORKDIR>/ivy-include-tls-untrusted-project}
+2026-11-28T10:01:18.450+0000 [LIFECYCLE] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Daemon will be stopped at the end of the build 
+2026-11-28T10:01:18.451+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Stop as soon as idle requested. The daemon is busy
+2026-11-28T10:01:18.451+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon stop has been requested. Sleeping until state changes.
+2026-11-28T10:01:18.455+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] The daemon has started executing the build.
+2026-11-28T10:01:18.455+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] Executing build with daemon context: DefaultDaemonContext[uid=d83a7428-8aa4-46f2-ae5f-710f875b4e1a,javaHome=/usr/lib/jvm/java-21-openjdk-amd64,javaVersion=21,javaVendor=Ubuntu,daemonRegistryDir=<WORKDIR>/truststore.p12,-Djavax.net.ssl.trustStorePassword=changeit,-Duser.country=US,-Duser.language=en,-Duser.variant]
+2026-11-28T10:01:18.658+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for file-access, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/journal-1/file-access.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@339b99f0
+2026-11-28T10:01:18.664+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/journal-1/file-access.bin (max size: 4700)
+2026-11-28T10:01:18.665+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for journal cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/journal-1)
+2026-11-28T10:01:18.666+0000 [DEBUG] [org.gradle.cache.internal.locklistener.DefaultFileLockContentionHandler] Starting file lock listener thread.
+2026-11-28T10:01:18.666+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on journal cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/journal-1).
+2026-11-28T10:01:18.666+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on journal cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/journal-1).
+2026-11-28T10:01:18.700+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for fileHashes, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileHashes/fileHashes.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@2bde4558
+2026-11-28T10:01:18.700+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileHashes/fileHashes.bin (max size: 142800)
+2026-11-28T10:01:18.701+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for file hash cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileHashes)
+2026-11-28T10:01:18.701+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on file hash cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileHashes).
+2026-11-28T10:01:18.701+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on file hash cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileHashes).
+2026-11-28T10:01:18.716+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for resourceHashesCache, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileHashes/resourceHashesCache.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@2bde4558
+2026-11-28T10:01:18.716+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileHashes/resourceHashesCache.bin (max size: 190500)
+2026-11-28T10:01:18.731+0000 [INFO] [org.gradle.internal.work.DefaultWorkerLeaseService] Using 4 worker leases.
+2026-11-28T10:01:18.769+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: acquired lock on worker lease
+2026-11-28T10:01:18.771+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Run build' started
+2026-11-28T10:01:18.778+0000 [INFO] [org.gradle.internal.buildtree.control.DefaultBuildModelParametersFactory] Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, isolatedProjectsDiagnostics=false, isolatedProjectsDangerouslyIgnoreProblems=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, vintage=true}
+2026-11-28T10:01:18.961+0000 [INFO] [org.gradle.internal.jvm.inspection.DefaultJvmMetadataDetector] Received JVM installation metadata from '/usr/lib/jvm/java-21-openjdk-amd64': {JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64, JAVA_VERSION=21.0.13.1, JAVA_VENDOR=Ubuntu, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.13.1+2-1-24.04.1-Ubuntu, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.13.1+2-1-24.04.1-Ubuntu, VM_VENDOR=Ubuntu, OS_ARCH=amd64}
+2026-11-28T10:01:19.071+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for fileHashes, path <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/fileHashes/fileHashes.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@11c3b231
+2026-11-28T10:01:19.072+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/fileHashes/fileHashes.bin (max size: 142800)
+2026-11-28T10:01:19.072+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for file hash cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/fileHashes)
+2026-11-28T10:01:19.072+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on file hash cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/fileHashes).
+2026-11-28T10:01:19.072+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on file hash cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/fileHashes).
+2026-11-28T10:01:19.077+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for outputFiles, path <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/buildOutputCleanup/outputFiles.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@27dc876c
+2026-11-28T10:01:19.077+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/buildOutputCleanup/outputFiles.bin (max size: 47600)
+2026-11-28T10:01:19.077+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for Build Output Cleanup Cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/buildOutputCleanup)
+2026-11-28T10:01:19.078+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on Build Output Cleanup Cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/buildOutputCleanup).
+2026-11-28T10:01:19.078+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on Build Output Cleanup Cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/buildOutputCleanup).
+2026-11-28T10:01:19.092+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for resourceHashesCache, path <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/fileHashes/resourceHashesCache.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@11c3b231
+2026-11-28T10:01:19.092+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/fileHashes/resourceHashesCache.bin (max size: 381000)
+2026-11-28T10:01:19.161+0000 [INFO] [org.gradle.tooling.internal.provider.FileSystemWatchingBuildActionRunner] Watching the file system is configured to be enabled if available
+2026-11-28T10:01:19.162+0000 [DEBUG] [org.gradle.tooling.internal.provider.FileSystemWatchingBuildActionRunner] Watching the file system computed to be enabled if available
+2026-11-28T10:01:19.163+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Build started for file system watching' started
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected proc: /proc from proc (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected sysfs: /sys from sysfs (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected devtmpfs: /dev from devtmpfs (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected tmpfs: /dev/shm from tmpfs (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected devpts: /dev/pts from devpts (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected ext4: / from /dev/vda (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected squashfs: /opt/rclone from /dev/vdb (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected ext4: /opt/claude-code from /dev/vdc (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected ext4: /opt/env-runner from /dev/vdd (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected squashfs: /mnt/skills/public from /dev/vde (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected squashfs: /mnt/skills/examples from /dev/vdf (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected tmpfs: /mnt/sandboxing/model_tools_env/v1/python from model_tools_unavailable (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected devpts: /dev/pts from devpts (remote: false)
+2026-11-28T10:01:19.165+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected tmpfs: /dev/shm from tmpfs (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected tmpfs: /sys/fs/cgroup from tmpfs (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup: /sys/fs/cgroup/cpu from cgroup (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup: /sys/fs/cgroup/cpuacct from cgroup (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup: /sys/fs/cgroup/cpuset from cgroup (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup: /sys/fs/cgroup/memory from cgroup (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup: /sys/fs/cgroup/devices from cgroup (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup: /sys/fs/cgroup/freezer from cgroup (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup: /sys/fs/cgroup/blkio from cgroup (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup: /sys/fs/cgroup/pids from cgroup (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup: /sys/fs/cgroup/systemd from cgroup (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected cgroup2: /sys/fs/cgroup/unified from cgroup2 (remote: false)
+2026-11-28T10:01:19.166+0000 [DEBUG] [org.gradle.internal.watch.vfs.impl.DefaultWatchableFileSystemDetector] Detected tmpfs: /run/sandbox-telemetry from tmpfs (remote: false)
+2026-11-28T10:01:19.171+0000 [DEBUG] [org.gradle.internal.watch.registry.impl.DefaultFileWatcherRegistry] Started listening to file system change events
+2026-11-28T10:01:19.174+0000 [INFO] [org.gradle.internal.watch.registry.impl.WatchableHierarchies] Now considering [<WORKDIR>/ivy-include-tls-untrusted-project] as hierarchies to watch
+2026-11-28T10:01:19.174+0000 [DEBUG] [org.gradle.internal.watch.registry.impl.DefaultFileWatcherProbeRegistry] Registering probe for <WORKDIR>/ivy-include-tls-untrusted-project
+2026-11-28T10:01:19.175+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Build started for file system watching'
+2026-11-28T10:01:19.175+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Build started for file system watching' completed
+2026-11-28T10:01:19.175+0000 [INFO] [org.gradle.tooling.internal.provider.FileSystemWatchingBuildActionRunner] File system watching is active
+2026-11-28T10:01:19.185+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Load build' started
+2026-11-28T10:01:19.193+0000 [DEBUG] [org.gradle.initialization.properties.DefaultGradlePropertiesLoader] Found env project properties: []
+2026-11-28T10:01:19.193+0000 [DEBUG] [org.gradle.initialization.properties.DefaultGradlePropertiesLoader] Found system project properties: []
+2026-11-28T10:01:19.195+0000 [DEBUG] [org.gradle.initialization.DefaultSettingsPreparer] Loading build definition for build: ':'
+2026-11-28T10:01:19.196+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Evaluate settings' started
+2026-11-28T10:01:19.226+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for workingDirs, path <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/vcsMetadata/workingDirs.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@378ac833
+2026-11-28T10:01:19.232+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for java-modules, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileContent/java-modules.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@b7e5f6b
+2026-11-28T10:01:19.232+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileContent/java-modules.bin (max size: 9500)
+2026-11-28T10:01:19.232+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for file content cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileContent)
+2026-11-28T10:01:19.233+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on file content cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileContent).
+2026-11-28T10:01:19.233+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on file content cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileContent).
+2026-11-28T10:01:19.259+0000 [DEBUG] [org.gradle.internal.locking.LockFileReaderWriter] Lockfiles root: <WORKDIR>/ivy-include-tls-untrusted-project/gradle/dependency-locks
+2026-11-28T10:01:19.264+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for md5-checksums, path <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/md5-checksums.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@2e9c395a
+2026-11-28T10:01:19.264+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/md5-checksums.bin (max size: 400)
+2026-11-28T10:01:19.265+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for checksums cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums)
+2026-11-28T10:01:19.265+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on checksums cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums).
+2026-11-28T10:01:19.265+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on checksums cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums).
+2026-11-28T10:01:19.265+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for sha1-checksums, path <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/sha1-checksums.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@2e9c395a
+2026-11-28T10:01:19.265+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/sha1-checksums.bin (max size: 400)
+2026-11-28T10:01:19.265+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for sha256-checksums, path <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/sha256-checksums.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@2e9c395a
+2026-11-28T10:01:19.265+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/sha256-checksums.bin (max size: 400)
+2026-11-28T10:01:19.265+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for sha512-checksums, path <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/sha512-checksums.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@2e9c395a
+2026-11-28T10:01:19.266+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/sha512-checksums.bin (max size: 400)
+2026-11-28T10:01:19.273+0000 [DEBUG] [org.gradle.api.internal.artifacts.mvnsettings.DefaultLocalMavenRepositoryLocator] No local repository in Settings file defined. Using default path: /root/.m2/repository
+2026-11-28T10:01:19.383+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for md-supplier, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-supplier/md-supplier.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@4c98a16e
+2026-11-28T10:01:19.384+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-supplier/md-supplier.bin (max size: 900)
+2026-11-28T10:01:19.384+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for cache directory md-supplier (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-supplier)
+2026-11-28T10:01:19.384+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on cache directory md-supplier (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-supplier).
+2026-11-28T10:01:19.385+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on cache directory md-supplier (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-supplier).
+2026-11-28T10:01:19.389+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for md-rule, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-rule/md-rule.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@7bec27c1
+2026-11-28T10:01:19.389+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating in-memory store for cache <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-rule/md-rule.bin (max size: 900)
+2026-11-28T10:01:19.389+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for cache directory md-rule (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-rule)
+2026-11-28T10:01:19.389+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on cache directory md-rule (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-rule).
+2026-11-28T10:01:19.390+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on cache directory md-rule (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-rule).
+2026-11-28T10:01:19.583+0000 [INFO] [org.gradle.internal.buildevents.BuildLogger] Starting Build
+2026-11-28T10:01:19.583+0000 [DEBUG] [org.gradle.internal.buildevents.BuildLogger] Gradle user home: <WORKDIR>/ivy-include-tls-untrusted-gradle-home
+2026-11-28T10:01:19.584+0000 [DEBUG] [org.gradle.internal.buildevents.BuildLogger] Current dir: <WORKDIR>/ivy-include-tls-untrusted-project
+2026-11-28T10:01:19.607+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply settings file 'settings.gradle' to settings 'ivy-include-tls-untrusted-project'' started
+2026-11-28T10:01:19.618+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Implementation for Groovy DSL script compilation (cp_settings): org.gradle.groovy.scripts.internal.GroovyScriptClassCompiler$GroovyScriptCompilationAndInstrumentation@e8d6339c63717f033ff458bb5421590a
+2026-11-28T10:01:19.618+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Additional implementations for Groovy DSL script compilation (cp_settings): []
+2026-11-28T10:01:19.633+0000 [DEBUG] [org.gradle.cache.internal.btree.BTreePersistentIndexedCache] Opening cache file-access.bin (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/journal-1/file-access.bin)
+2026-11-28T10:01:19.640+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on groovy-dsl.
+2026-11-28T10:01:19.640+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on groovy-dsl.
+2026-11-28T10:01:19.657+0000 [INFO] [org.gradle.internal.execution.steps.AbstractResolveCachingStateStep] Caching disabled for Groovy DSL script compilation (cp_settings) because:
+  Build cache is disabled
+  Not worth caching.
+2026-11-28T10:01:19.658+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: [<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/3f4d93fb129c896b31e18f5050100572]
+2026-11-28T10:01:19.660+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring directory exists for property instrumentedOutput at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/3f4d93fb129c896b31e18f5050100572/instrumented/cp_settings
+2026-11-28T10:01:19.660+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring parent directory exists for property propertyUpgradeReportOutput at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/3f4d93fb129c896b31e18f5050100572/reports/gradle-intercepted-methods.report
+2026-11-28T10:01:19.661+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring directory exists for property metadataDir at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/3f4d93fb129c896b31e18f5050100572/metadata
+2026-11-28T10:01:19.661+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing Groovy DSL script compilation (cp_settings)' started
+2026-11-28T10:01:19.662+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Compile settings file 'settings.gradle' (CLASSPATH)' started
+2026-11-28T10:01:19.664+0000 [INFO] [org.gradle.groovy.scripts.internal.DefaultScriptCompilationHandler] Compiling settings file '<WORKDIR>/ivy-include-tls-untrusted-project/settings.gradle' using SubsetScriptTransformer.
+2026-11-28T10:01:19.867+0000 [DEBUG] [org.gradle.groovy.scripts.internal.DefaultScriptCompilationHandler] Timing: Writing script to cache at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/3f4d93fb129c896b31e18f5050100572/classes/cp_settings took: 0.204 secs
+2026-11-28T10:01:19.867+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Compile settings file 'settings.gradle' (CLASSPATH)'
+2026-11-28T10:01:19.867+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Compile settings file 'settings.gradle' (CLASSPATH)' completed
+2026-11-28T10:01:19.897+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Executing Groovy DSL script compilation (cp_settings)'
+2026-11-28T10:01:19.897+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing Groovy DSL script compilation (cp_settings)' completed
+2026-11-28T10:01:19.897+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: [<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/3f4d93fb129c896b31e18f5050100572]
+2026-11-28T10:01:19.899+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot outputs after executing Groovy DSL script compilation (cp_settings)' started
+2026-11-28T10:01:19.910+0000 [DEBUG] [org.gradle.cache.internal.btree.BTreePersistentIndexedCache] Opening cache fileHashes.bin (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/fileHashes/fileHashes.bin)
+2026-11-28T10:01:19.913+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Snapshot outputs after executing Groovy DSL script compilation (cp_settings)'
+2026-11-28T10:01:19.914+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot outputs after executing Groovy DSL script compilation (cp_settings)' completed
+2026-11-28T10:01:19.916+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on groovy-dsl.
+2026-11-28T10:01:19.917+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for jars (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/jars-9)
+2026-11-28T10:01:19.918+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on jars (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/jars-9).
+2026-11-28T10:01:19.918+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on jars (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/jars-9).
+2026-11-28T10:01:19.921+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on transformed jar cache.
+2026-11-28T10:01:19.921+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on transformed jar cache.
+2026-11-28T10:01:19.922+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on transformed jar cache.
+2026-11-28T10:01:19.933+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Implementation for Groovy DSL script compilation (settings): org.gradle.groovy.scripts.internal.GroovyScriptClassCompiler$GroovyScriptCompilationAndInstrumentation@e8d6339c63717f033ff458bb5421590a
+2026-11-28T10:01:19.933+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Additional implementations for Groovy DSL script compilation (settings): []
+2026-11-28T10:01:19.934+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on groovy-dsl.
+2026-11-28T10:01:19.935+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on groovy-dsl.
+2026-11-28T10:01:19.935+0000 [INFO] [org.gradle.internal.execution.steps.AbstractResolveCachingStateStep] Caching disabled for Groovy DSL script compilation (settings) because:
+  Build cache is disabled
+  Not worth caching.
+2026-11-28T10:01:19.936+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: [<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/1b765ec7cabcf596413d87fe5e28c5b5]
+2026-11-28T10:01:19.936+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring directory exists for property instrumentedOutput at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/1b765ec7cabcf596413d87fe5e28c5b5/instrumented/settings
+2026-11-28T10:01:19.936+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring parent directory exists for property propertyUpgradeReportOutput at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/1b765ec7cabcf596413d87fe5e28c5b5/reports/gradle-intercepted-methods.report
+2026-11-28T10:01:19.936+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring directory exists for property metadataDir at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/1b765ec7cabcf596413d87fe5e28c5b5/metadata
+2026-11-28T10:01:19.937+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing Groovy DSL script compilation (settings)' started
+2026-11-28T10:01:19.937+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Compile settings file 'settings.gradle' (BODY)' started
+2026-11-28T10:01:19.937+0000 [INFO] [org.gradle.groovy.scripts.internal.DefaultScriptCompilationHandler] Compiling settings file '<WORKDIR>/ivy-include-tls-untrusted-project/settings.gradle' using BuildScriptTransformer.
+2026-11-28T10:01:20.048+0000 [DEBUG] [org.gradle.groovy.scripts.internal.DefaultScriptCompilationHandler] Timing: Writing script to cache at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/1b765ec7cabcf596413d87fe5e28c5b5/classes/settings took: 0.111 secs
+2026-11-28T10:01:20.048+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Compile settings file 'settings.gradle' (BODY)'
+2026-11-28T10:01:20.048+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Compile settings file 'settings.gradle' (BODY)' completed
+2026-11-28T10:01:20.060+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Executing Groovy DSL script compilation (settings)'
+2026-11-28T10:01:20.060+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing Groovy DSL script compilation (settings)' completed
+2026-11-28T10:01:20.060+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: [<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/1b765ec7cabcf596413d87fe5e28c5b5]
+2026-11-28T10:01:20.061+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot outputs after executing Groovy DSL script compilation (settings)' started
+2026-11-28T10:01:20.063+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Snapshot outputs after executing Groovy DSL script compilation (settings)'
+2026-11-28T10:01:20.064+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot outputs after executing Groovy DSL script compilation (settings)' completed
+2026-11-28T10:01:20.064+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on groovy-dsl.
+2026-11-28T10:01:20.067+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on transformed jar cache.
+2026-11-28T10:01:20.067+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on transformed jar cache.
+2026-11-28T10:01:20.068+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on transformed jar cache.
+2026-11-28T10:01:20.143+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Apply settings file 'settings.gradle' to settings 'ivy-include-tls-untrusted-project''
+2026-11-28T10:01:20.144+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply settings file 'settings.gradle' to settings 'ivy-include-tls-untrusted-project'' completed
+2026-11-28T10:01:20.144+0000 [DEBUG] [org.gradle.initialization.ScriptEvaluatingSettingsProcessor] Timing: Processing settings took: 0.947 secs
+2026-11-28T10:01:20.144+0000 [INFO] [org.gradle.internal.buildevents.BuildLogger] Settings evaluated using settings file '<WORKDIR>/ivy-include-tls-untrusted-project/settings.gradle'.
+2026-11-28T10:01:20.145+0000 [DEBUG] [org.gradle.internal.locking.LockFileReaderWriter] Lockfiles root: <WORKDIR>/ivy-include-tls-untrusted-project/gradle/dependency-locks
+2026-11-28T10:01:20.151+0000 [DEBUG] [org.gradle.caching.configuration.internal.DefaultBuildCacheConfiguration] Found class org.gradle.caching.local.internal.DirectoryBuildCacheServiceFactory registered for class org.gradle.caching.local.DirectoryBuildCache
+2026-11-28T10:01:20.153+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Finalize build cache configuration' started
+2026-11-28T10:01:20.153+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Finalize build cache configuration'
+2026-11-28T10:01:20.153+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Finalize build cache configuration' completed
+2026-11-28T10:01:20.153+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Evaluate settings'
+2026-11-28T10:01:20.153+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Evaluate settings' completed
+2026-11-28T10:01:20.157+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Load build'
+2026-11-28T10:01:20.157+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Load build' completed
+2026-11-28T10:01:20.158+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Configure build' started
+2026-11-28T10:01:20.163+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Load projects' started
+2026-11-28T10:01:20.210+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: acquired lock on state of build :
+2026-11-28T10:01:20.211+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: released lock on state of build :
+2026-11-28T10:01:20.212+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Load projects'
+2026-11-28T10:01:20.213+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Load projects' completed
+2026-11-28T10:01:20.213+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify projectsLoaded listeners' started
+2026-11-28T10:01:20.214+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: acquired lock on state of build :
+2026-11-28T10:01:20.214+0000 [INFO] [org.gradle.internal.buildevents.BuildLogger] Projects loaded. Root project using build file '<WORKDIR>/ivy-include-tls-untrusted-project/build.gradle'.
+2026-11-28T10:01:20.216+0000 [INFO] [org.gradle.internal.buildevents.BuildLogger] Included projects: [root project 'ivy-include-failure']
+2026-11-28T10:01:20.216+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: released lock on state of build :
+2026-11-28T10:01:20.216+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Notify projectsLoaded listeners'
+2026-11-28T10:01:20.217+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify projectsLoaded listeners' completed
+2026-11-28T10:01:20.217+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: acquired lock on state of build :
+2026-11-28T10:01:20.221+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Configure project :' started
+2026-11-28T10:01:20.222+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify beforeEvaluate listeners of :' started
+2026-11-28T10:01:20.224+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Notify beforeEvaluate listeners of :'
+2026-11-28T10:01:20.245+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply plugin org.gradle.help-tasks to root project 'ivy-include-failure'' started
+2026-11-28T10:01:20.256+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :help' started
+2026-11-28T10:01:20.262+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :help'
+2026-11-28T10:01:20.263+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :projects' started
+2026-11-28T10:01:20.263+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :projects'
+2026-11-28T10:01:20.264+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :tasks' started
+2026-11-28T10:01:20.265+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :tasks'
+2026-11-28T10:01:20.265+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :properties' started
+2026-11-28T10:01:20.265+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :properties'
+2026-11-28T10:01:20.268+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Apply plugin org.gradle.help-tasks to root project 'ivy-include-failure''
+2026-11-28T10:01:20.270+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply plugin org.gradle.software-reporting-tasks to root project 'ivy-include-failure'' started
+2026-11-28T10:01:20.275+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :dependencyInsight' started
+2026-11-28T10:01:20.275+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :dependencyInsight'
+2026-11-28T10:01:20.276+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :dependencies' started
+2026-11-28T10:01:20.276+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :dependencies'
+2026-11-28T10:01:20.277+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :buildEnvironment' started
+2026-11-28T10:01:20.277+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :buildEnvironment'
+2026-11-28T10:01:20.277+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :outgoingVariants' started
+2026-11-28T10:01:20.278+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :outgoingVariants'
+2026-11-28T10:01:20.278+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :resolvableConfigurations' started
+2026-11-28T10:01:20.278+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :resolvableConfigurations'
+2026-11-28T10:01:20.279+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :artifactTransforms' started
+2026-11-28T10:01:20.279+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :artifactTransforms'
+2026-11-28T10:01:20.287+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Apply plugin org.gradle.software-reporting-tasks to root project 'ivy-include-failure''
+2026-11-28T10:01:20.288+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply plugin org.gradle.build-init to root project 'ivy-include-failure'' started
+2026-11-28T10:01:20.292+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :init' started
+2026-11-28T10:01:20.292+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :init'
+2026-11-28T10:01:20.292+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Apply plugin org.gradle.build-init to root project 'ivy-include-failure''
+2026-11-28T10:01:20.293+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply plugin org.gradle.wrapper to root project 'ivy-include-failure'' started
+2026-11-28T10:01:20.294+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :wrapper' started
+2026-11-28T10:01:20.294+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :wrapper'
+2026-11-28T10:01:20.295+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Apply plugin org.gradle.wrapper to root project 'ivy-include-failure''
+2026-11-28T10:01:20.317+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :updateDaemonJvm' started
+2026-11-28T10:01:20.317+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :updateDaemonJvm'
+2026-11-28T10:01:20.318+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :javaToolchains' started
+2026-11-28T10:01:20.318+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :javaToolchains'
+2026-11-28T10:01:20.318+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :prepareKotlinBuildScriptModel' started
+2026-11-28T10:01:20.318+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :prepareKotlinBuildScriptModel'
+2026-11-28T10:01:20.321+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply build file 'build.gradle' to root project 'ivy-include-failure'' started
+2026-11-28T10:01:20.324+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing Groovy DSL script compilation (cp_proj)' started
+2026-11-28T10:01:20.325+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Compile build file 'build.gradle' (CLASSPATH)' started
+2026-11-28T10:01:20.380+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Compile build file 'build.gradle' (CLASSPATH)'
+2026-11-28T10:01:20.381+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Executing Groovy DSL script compilation (cp_proj)'
+2026-11-28T10:01:20.382+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot outputs after executing Groovy DSL script compilation (cp_proj)' started
+2026-11-28T10:01:20.383+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Snapshot outputs after executing Groovy DSL script compilation (cp_proj)'
+2026-11-28T10:01:20.385+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on transformed jar cache.
+2026-11-28T10:01:20.385+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on transformed jar cache.
+2026-11-28T10:01:20.385+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on transformed jar cache.
+2026-11-28T10:01:20.388+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing Groovy DSL script compilation (proj)' started
+2026-11-28T10:01:20.388+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Compile build file 'build.gradle' (BODY)' started
+2026-11-28T10:01:20.420+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Compile build file 'build.gradle' (BODY)'
+2026-11-28T10:01:20.428+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Executing Groovy DSL script compilation (proj)'
+2026-11-28T10:01:20.429+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot outputs after executing Groovy DSL script compilation (proj)' started
+2026-11-28T10:01:20.436+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Snapshot outputs after executing Groovy DSL script compilation (proj)'
+2026-11-28T10:01:20.437+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on transformed jar cache.
+2026-11-28T10:01:20.437+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on transformed jar cache.
+2026-11-28T10:01:20.441+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on transformed jar cache.
+2026-11-28T10:01:20.671+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :probe' started
+2026-11-28T10:01:20.671+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Register task :probe'
+2026-11-28T10:01:20.672+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Apply build file 'build.gradle' to root project 'ivy-include-failure''
+2026-11-28T10:01:20.673+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify afterEvaluate listeners of :' started
+2026-11-28T10:01:20.674+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Notify afterEvaluate listeners of :'
+2026-11-28T10:01:20.221+0000 [LIFECYCLE] [org.gradle.internal.logging.progress.ProgressLoggerFactory] 
+2026-11-28T10:01:20.221+0000 [LIFECYCLE] [org.gradle.internal.logging.progress.ProgressLoggerFactory] > Configure project :
+2026-11-28T10:01:20.224+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify beforeEvaluate listeners of :' completed
+2026-11-28T10:01:20.253+0000 [DEBUG] [org.gradle.model.internal.registry.DefaultModelRegistry] Project : - Transitioning model element '<root>' from state Registered to Created
+2026-11-28T10:01:20.254+0000 [DEBUG] [org.gradle.model.internal.registry.DefaultModelRegistry] Project : - Transitioning model element '<root>' to state Discovered.
+2026-11-28T10:01:20.255+0000 [DEBUG] [org.gradle.model.internal.registry.DefaultModelRegistry] Project : - Transitioning model element '<root>' to state Created.
+2026-11-28T10:01:20.262+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :help' completed
+2026-11-28T10:01:20.263+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :projects' completed
+2026-11-28T10:01:20.265+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :tasks' completed
+2026-11-28T10:01:20.265+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :properties' completed
+2026-11-28T10:01:20.268+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply plugin org.gradle.help-tasks to root project 'ivy-include-failure'' completed
+2026-11-28T10:01:20.275+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :dependencyInsight' completed
+2026-11-28T10:01:20.276+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :dependencies' completed
+2026-11-28T10:01:20.277+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :buildEnvironment' completed
+2026-11-28T10:01:20.278+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :outgoingVariants' completed
+2026-11-28T10:01:20.278+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :resolvableConfigurations' completed
+2026-11-28T10:01:20.279+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :artifactTransforms' completed
+2026-11-28T10:01:20.287+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply plugin org.gradle.software-reporting-tasks to root project 'ivy-include-failure'' completed
+2026-11-28T10:01:20.292+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :init' completed
+2026-11-28T10:01:20.292+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply plugin org.gradle.build-init to root project 'ivy-include-failure'' completed
+2026-11-28T10:01:20.294+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :wrapper' completed
+2026-11-28T10:01:20.295+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply plugin org.gradle.wrapper to root project 'ivy-include-failure'' completed
+2026-11-28T10:01:20.317+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :updateDaemonJvm' completed
+2026-11-28T10:01:20.318+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :javaToolchains' completed
+2026-11-28T10:01:20.318+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :prepareKotlinBuildScriptModel' completed
+2026-11-28T10:01:20.318+0000 [INFO] [org.gradle.configuration.project.BuildScriptProcessor] Evaluating root project 'ivy-include-failure' using build file '<WORKDIR>/ivy-include-tls-untrusted-project/build.gradle'.
+2026-11-28T10:01:20.320+0000 [DEBUG] [org.gradle.internal.locking.LockFileReaderWriter] Lockfiles root: <WORKDIR>/ivy-include-tls-untrusted-project/gradle/dependency-locks
+2026-11-28T10:01:20.322+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Implementation for Groovy DSL script compilation (cp_proj): org.gradle.groovy.scripts.internal.GroovyScriptClassCompiler$GroovyScriptCompilationAndInstrumentation@e8d6339c63717f033ff458bb5421590a
+2026-11-28T10:01:20.322+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Additional implementations for Groovy DSL script compilation (cp_proj): []
+2026-11-28T10:01:20.323+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on groovy-dsl.
+2026-11-28T10:01:20.323+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on groovy-dsl.
+2026-11-28T10:01:20.324+0000 [INFO] [org.gradle.internal.execution.steps.AbstractResolveCachingStateStep] Caching disabled for Groovy DSL script compilation (cp_proj) because:
+  Build cache is disabled
+  Not worth caching.
+2026-11-28T10:01:20.324+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: [<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/8170e10f394da1b88d974235552b2d5c]
+2026-11-28T10:01:20.324+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring directory exists for property instrumentedOutput at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/8170e10f394da1b88d974235552b2d5c/instrumented/cp_proj
+2026-11-28T10:01:20.324+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring parent directory exists for property propertyUpgradeReportOutput at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/8170e10f394da1b88d974235552b2d5c/reports/gradle-intercepted-methods.report
+2026-11-28T10:01:20.324+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring directory exists for property metadataDir at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/8170e10f394da1b88d974235552b2d5c/metadata
+2026-11-28T10:01:20.325+0000 [INFO] [org.gradle.groovy.scripts.internal.DefaultScriptCompilationHandler] Compiling build file '<WORKDIR>/ivy-include-tls-untrusted-project/build.gradle' using SubsetScriptTransformer.
+2026-11-28T10:01:20.380+0000 [DEBUG] [org.gradle.groovy.scripts.internal.DefaultScriptCompilationHandler] Timing: Writing script to cache at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/8170e10f394da1b88d974235552b2d5c/classes/cp_proj took: 0.055 secs
+2026-11-28T10:01:20.381+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Compile build file 'build.gradle' (CLASSPATH)' completed
+2026-11-28T10:01:20.382+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing Groovy DSL script compilation (cp_proj)' completed
+2026-11-28T10:01:20.382+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: [<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/8170e10f394da1b88d974235552b2d5c]
+2026-11-28T10:01:20.384+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot outputs after executing Groovy DSL script compilation (cp_proj)' completed
+2026-11-28T10:01:20.384+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on groovy-dsl.
+2026-11-28T10:01:20.386+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Implementation for Groovy DSL script compilation (proj): org.gradle.groovy.scripts.internal.GroovyScriptClassCompiler$GroovyScriptCompilationAndInstrumentation@e8d6339c63717f033ff458bb5421590a
+2026-11-28T10:01:20.386+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Additional implementations for Groovy DSL script compilation (proj): []
+2026-11-28T10:01:20.387+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on groovy-dsl.
+2026-11-28T10:01:20.387+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on groovy-dsl.
+2026-11-28T10:01:20.387+0000 [INFO] [org.gradle.internal.execution.steps.AbstractResolveCachingStateStep] Caching disabled for Groovy DSL script compilation (proj) because:
+  Build cache is disabled
+  Not worth caching.
+2026-11-28T10:01:20.387+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: [<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/e8ff9fb80a1d5eaa8cd2e607ec52b8fb]
+2026-11-28T10:01:20.388+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring directory exists for property instrumentedOutput at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/e8ff9fb80a1d5eaa8cd2e607ec52b8fb/instrumented/proj
+2026-11-28T10:01:20.388+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring parent directory exists for property propertyUpgradeReportOutput at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/e8ff9fb80a1d5eaa8cd2e607ec52b8fb/reports/gradle-intercepted-methods.report
+2026-11-28T10:01:20.388+0000 [DEBUG] [org.gradle.internal.execution.steps.PreCreateOutputParentsStep] Ensuring directory exists for property metadataDir at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/e8ff9fb80a1d5eaa8cd2e607ec52b8fb/metadata
+2026-11-28T10:01:20.388+0000 [INFO] [org.gradle.groovy.scripts.internal.DefaultScriptCompilationHandler] Compiling build file '<WORKDIR>/ivy-include-tls-untrusted-project/build.gradle' using BuildScriptTransformer.
+2026-11-28T10:01:20.420+0000 [DEBUG] [org.gradle.groovy.scripts.internal.DefaultScriptCompilationHandler] Timing: Writing script to cache at <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/e8ff9fb80a1d5eaa8cd2e607ec52b8fb/classes/proj took: 0.031 secs
+2026-11-28T10:01:20.420+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Compile build file 'build.gradle' (BODY)' completed
+2026-11-28T10:01:20.428+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing Groovy DSL script compilation (proj)' completed
+2026-11-28T10:01:20.428+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: [<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/groovy-dsl/e8ff9fb80a1d5eaa8cd2e607ec52b8fb]
+2026-11-28T10:01:20.436+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot outputs after executing Groovy DSL script compilation (proj)' completed
+2026-11-28T10:01:20.436+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on groovy-dsl.
+2026-11-28T10:01:20.597+0000 [DEBUG] [org.gradle.internal.locking.LockFileReaderWriter] Lockfiles root: <WORKDIR>/ivy-include-tls-untrusted-project/gradle/dependency-locks
+2026-11-28T10:01:20.671+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Register task :probe' completed
+2026-11-28T10:01:20.672+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Apply build file 'build.gradle' to root project 'ivy-include-failure'' completed
+2026-11-28T10:01:20.672+0000 [DEBUG] [org.gradle.configuration.project.BuildScriptProcessor] Timing: Running the build script took 0.353 secs
+2026-11-28T10:01:20.674+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify afterEvaluate listeners of :' completed
+2026-11-28T10:01:20.674+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Configure project :'
+2026-11-28T10:01:20.674+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Configure project :' completed
+2026-11-28T10:01:20.674+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: released lock on state of build :
+2026-11-28T10:01:20.675+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify projectsEvaluated listeners' started
+2026-11-28T10:01:20.675+0000 [INFO] [org.gradle.internal.buildevents.BuildLogger] All projects evaluated.
+2026-11-28T10:01:20.676+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: acquired lock on state of build :
+2026-11-28T10:01:20.678+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: released lock on state of build :
+2026-11-28T10:01:20.678+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Notify projectsEvaluated listeners'
+2026-11-28T10:01:20.678+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify projectsEvaluated listeners' completed
+2026-11-28T10:01:20.678+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Configure build'
+2026-11-28T10:01:20.678+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Configure build' completed
+2026-11-28T10:01:20.679+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Calculate build tree task graph' started
+2026-11-28T10:01:20.683+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Calculate task graph' started
+2026-11-28T10:01:20.683+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: acquired lock on state of build :
+2026-11-28T10:01:20.684+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Realize task :probe' started
+2026-11-28T10:01:20.713+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Execute container callback action' started
+2026-11-28T10:01:20.719+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Execute container callback action'
+2026-11-28T10:01:20.719+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Execute container callback action' completed
+2026-11-28T10:01:20.719+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Realize task :probe'
+2026-11-28T10:01:20.719+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Realize task :probe' completed
+2026-11-28T10:01:20.720+0000 [INFO] [org.gradle.execution.DefaultTaskSelector] Task name matched 'probe'
+2026-11-28T10:01:20.720+0000 [INFO] [org.gradle.execution.TaskNameResolvingBuildTaskScheduler] Selected primary task 'probe' from project :
+2026-11-28T10:01:20.727+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: released lock on state of build :
+2026-11-28T10:01:20.732+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Calculate task graph'
+2026-11-28T10:01:20.732+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Calculate task graph' completed
+2026-11-28T10:01:20.734+0000 [INFO] [org.gradle.internal.build.DefaultBuildWorkPreparer] Tasks to be executed: [task ':probe']
+2026-11-28T10:01:20.734+0000 [INFO] [org.gradle.internal.build.DefaultBuildWorkPreparer] Tasks that were excluded: []
+2026-11-28T10:01:20.734+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: acquired lock on state of build :
+2026-11-28T10:01:20.735+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify task graph whenReady listeners' started
+2026-11-28T10:01:20.736+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Notify task graph whenReady listeners'
+2026-11-28T10:01:20.736+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Notify task graph whenReady listeners' completed
+2026-11-28T10:01:20.736+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: released lock on state of build :
+2026-11-28T10:01:20.736+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Calculate build tree task graph'
+2026-11-28T10:01:20.736+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Calculate build tree task graph' completed
+2026-11-28T10:01:20.736+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Run main tasks' started
+2026-11-28T10:01:20.737+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] included builds: acquired lock on worker lease
+2026-11-28T10:01:20.738+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: released lock on worker lease
+2026-11-28T10:01:20.739+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Run tasks' started
+2026-11-28T10:01:20.741+0000 [DEBUG] [org.gradle.execution.plan.DefaultPlanExecutor] Using 4 parallel executor threads
+2026-11-28T10:01:20.743+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: acquired lock on worker lease
+2026-11-28T10:01:20.744+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: acquired lock on state of build :
+2026-11-28T10:01:20.744+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: acquired lock on task execution for build :
+2026-11-28T10:01:20.744+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: acquired lock on worker lease
+2026-11-28T10:01:20.745+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: released lock on worker lease
+2026-11-28T10:01:20.745+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] included builds: released lock on worker lease
+2026-11-28T10:01:20.745+0000 [INFO] [org.gradle.execution.plan.DefaultPlanExecutor] Resolve mutations for :probe (Thread[#51,Execution worker,5,main]) started.
+2026-11-28T10:01:20.745+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: acquired lock on worker lease
+2026-11-28T10:01:20.745+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: released lock on worker lease
+2026-11-28T10:01:20.745+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: acquired lock on worker lease
+2026-11-28T10:01:20.745+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: released lock on worker lease
+2026-11-28T10:01:20.747+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Resolve mutations for task :probe' started
+2026-11-28T10:01:20.750+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Resolve mutations for task :probe'
+2026-11-28T10:01:20.750+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Resolve mutations for task :probe' completed
+2026-11-28T10:01:20.750+0000 [DEBUG] [org.gradle.execution.plan.DefaultFinalizedExecutionPlan] Node Resolve mutations for :probe completed, executed: true
+2026-11-28T10:01:20.750+0000 [DEBUG] [org.gradle.execution.plan.DefaultFinalizedExecutionPlan] Node Resolve mutations for :probe finished executing
+2026-11-28T10:01:20.751+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: released lock on state of build :
+2026-11-28T10:01:20.751+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: released lock on task execution for build :
+2026-11-28T10:01:20.751+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: acquired lock on state of build :
+2026-11-28T10:01:20.751+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: acquired lock on task execution for build :
+2026-11-28T10:01:20.751+0000 [INFO] [org.gradle.execution.plan.DefaultPlanExecutor] :probe (Thread[#51,Execution worker,5,main]) started.
+2026-11-28T10:01:20.751+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] included builds: acquired lock on worker lease
+2026-11-28T10:01:20.751+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] included builds: released lock on worker lease
+2026-11-28T10:01:20.751+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: acquired lock on worker lease
+2026-11-28T10:01:20.751+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: released lock on worker lease
+2026-11-28T10:01:20.752+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: acquired lock on worker lease
+2026-11-28T10:01:20.752+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: released lock on worker lease
+2026-11-28T10:01:20.754+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for executionHistory, path <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/executionHistory/executionHistory.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@22196400
+2026-11-28T10:01:20.754+0000 [DEBUG] [org.gradle.cache.internal.DefaultInMemoryCacheDecoratorFactory] Creating cache <WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/executionHistory/executionHistory.bin without in-memory store.
+2026-11-28T10:01:20.754+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for execution history cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/executionHistory)
+2026-11-28T10:01:20.755+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on execution history cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/executionHistory).
+2026-11-28T10:01:20.755+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on execution history cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/executionHistory).
+2026-11-28T10:01:20.770+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Task :probe' started
+2026-11-28T10:01:20.781+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot task inputs for :probe' started
+2026-11-28T10:01:20.785+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Snapshot task inputs for :probe'
+2026-11-28T10:01:20.787+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing task ':probe'' started
+2026-11-28T10:01:20.788+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Execute doLast {} action for :probe' started
+2026-11-28T10:01:20.807+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Resolve dependencies of :probe' started
+2026-11-28T10:01:20.980+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Download https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml' started
+2026-11-28T10:01:21.368+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Download https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml'
+2026-11-28T10:01:21.370+0000 [DEBUG] [org.gradle.cache.internal.btree.BTreePersistentIndexedCache] Opening cache sha1-checksums.bin (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/sha1-checksums.bin)
+2026-11-28T10:01:21.505+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Download https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.pom' started
+2026-11-28T10:01:21.524+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Download https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.pom'
+2026-11-28T10:01:21.560+0000 [DEBUG] [org.gradle.cache.internal.btree.BTreePersistentIndexedCache] Opening cache md5-checksums.bin (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/md5-checksums.bin)
+2026-11-28T10:01:21.607+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Resolve dependencies of :probe'
+2026-11-28T10:01:21.614+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Resolve files of configuration ':probe'' started
+2026-11-28T10:01:21.624+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Build operations: acquired lock on worker lease
+2026-11-28T10:01:21.624+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Resolve thing-1.0.jar (group:thing:1.0)' started
+2026-11-28T10:01:21.624+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Build operations: released lock on worker lease
+2026-11-28T10:01:21.626+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] included builds: acquired lock on worker lease
+2026-11-28T10:01:21.626+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] included builds: released lock on worker lease
+2026-11-28T10:01:21.626+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: acquired lock on worker lease
+2026-11-28T10:01:21.626+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: released lock on worker lease
+2026-11-28T10:01:21.627+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: acquired lock on worker lease
+2026-11-28T10:01:21.627+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: released lock on worker lease
+2026-11-28T10:01:21.627+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Download https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.jar' started
+2026-11-28T10:01:21.634+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Download https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.jar'
+2026-11-28T10:01:21.636+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Resolve thing-1.0.jar (group:thing:1.0)'
+2026-11-28T10:01:21.637+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Resolve files of configuration ':probe''
+2026-11-28T10:01:21.640+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Execute doLast {} action for :probe'
+2026-11-28T10:01:21.641+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Executing task ':probe''
+2026-11-28T10:01:20.770+0000 [LIFECYCLE] [class org.gradle.internal.buildevents.TaskExecutionLogger] 
+2026-11-28T10:01:20.770+0000 [LIFECYCLE] [class org.gradle.internal.buildevents.TaskExecutionLogger] > Task :probe
+2026-11-28T10:01:20.773+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Implementation for task ':probe': org.gradle.api.DefaultTask_Decorated@e8d6339c63717f033ff458bb5421590a
+2026-11-28T10:01:20.775+0000 [DEBUG] [org.gradle.internal.execution.steps.IdentifyStep] Additional implementations for task ':probe': [_BuildScript_$_run_closure4$_closure10_2c1bc8dc831f02b3a1f92e15b6acff1a@67d116fb20ba1dc6a4c4a013b562e80f]
+2026-11-28T10:01:20.785+0000 [INFO] [org.gradle.internal.execution.steps.AbstractResolveCachingStateStep] Caching disabled for task ':probe' because:
+  Build cache is disabled
+2026-11-28T10:01:20.785+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Snapshot task inputs for :probe' completed
+2026-11-28T10:01:20.785+0000 [DEBUG] [org.gradle.internal.execution.steps.SkipUpToDateStep] Determining if task ':probe' is up-to-date
+2026-11-28T10:01:20.786+0000 [INFO] [org.gradle.internal.execution.steps.SkipUpToDateStep] Task ':probe' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+2026-11-28T10:01:20.786+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: []
+2026-11-28T10:01:20.787+0000 [DEBUG] [org.gradle.api.internal.tasks.execution.TaskExecution] Executing actions for task ':probe'.
+2026-11-28T10:01:20.943+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.modulecache.ResolvedArtifactCaches] Creating new in-memory cache for repo 'ivy' [596dd0a69544d569c3f57bc912bd344d].
+2026-11-28T10:01:20.945+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.modulecache.ResolvedArtifactCaches] Creating new in-memory cache for repo 'maven' [6464e962b785ad918840e979b7c443ed].
+2026-11-28T10:01:20.965+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for metadata-2.107/module-metadata, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2/metadata-2.107/module-metadata.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@70f4691
+2026-11-28T10:01:20.965+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Acquiring file lock for artifact cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2)
+2026-11-28T10:01:20.965+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on artifact cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2).
+2026-11-28T10:01:20.966+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on artifact cache (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2).
+2026-11-28T10:01:20.966+0000 [DEBUG] [org.gradle.cache.internal.btree.BTreePersistentIndexedCache] Opening cache module-metadata.bin (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2/metadata-2.107/module-metadata.bin)
+2026-11-28T10:01:20.968+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver] Attempting to resolve component for group:thing:1.0 using repositories [ivy, maven]
+2026-11-28T10:01:20.971+0000 [DEBUG] [org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver] Loading https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml
+2026-11-28T10:01:20.972+0000 [DEBUG] [org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor] Constructing external resource: https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml
+2026-11-28T10:01:20.972+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for metadata-2.107/resource-at-url, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2/metadata-2.107/resource-at-url.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@70f4691
+2026-11-28T10:01:20.973+0000 [DEBUG] [org.gradle.cache.internal.btree.BTreePersistentIndexedCache] Opening cache resource-at-url.bin (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2/metadata-2.107/resource-at-url.bin)
+2026-11-28T10:01:20.981+0000 [DEBUG] [org.gradle.internal.resource.transport.http.HttpResourceAccessor] Constructing external resource: https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml
+2026-11-28T10:01:20.988+0000 [DEBUG] [org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient] Performing HTTP GET: https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml
+2026-11-28T10:01:21.138+0000 [DEBUG] [jdk.event.security] X509Certificate: Alg:SHA256withRSA, Serial:19:f8:72:db:db:22:f2:aa:56:8b:57:79:b9:20:f4:19:74:cf:97:cc, Subject:CN=127.0.0.1, Issuer:CN=127.0.0.1, Key type:RSA, Length:2048, Cert Id:1479337951, Valid from:11/28/26, 10:01 AM, Valid until:11/28/27, 10:01 AM
+2026-11-28T10:01:21.245+0000 [DEBUG] [org.apache.http.client.protocol.RequestAddCookies] CookieSpec selected: default
+2026-11-28T10:01:21.250+0000 [DEBUG] [org.apache.http.client.protocol.RequestAuthCache] Auth cache not set in the context
+2026-11-28T10:01:21.251+0000 [DEBUG] [org.apache.http.impl.conn.PoolingHttpClientConnectionManager] Connection request: [route: {s}->https://127.0.0.1:36957][total available: 0; route allocated: 0 of 20; total allocated: 0 of 80]
+2026-11-28T10:01:21.258+0000 [DEBUG] [org.apache.http.impl.conn.PoolingHttpClientConnectionManager] Connection leased: [id: 0][route: {s}->https://127.0.0.1:36957][total available: 0; route allocated: 1 of 20; total allocated: 1 of 80]
+2026-11-28T10:01:21.260+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Opening connection {s}->https://127.0.0.1:36957
+2026-11-28T10:01:21.261+0000 [DEBUG] [org.apache.http.impl.conn.DefaultHttpClientConnectionOperator] Connecting to /127.0.0.1:36957
+2026-11-28T10:01:21.261+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Connecting socket to /127.0.0.1:36957 with timeout 30000
+2026-11-28T10:01:21.263+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Enabled protocols: [TLSv1.2, TLSv1.3]
+2026-11-28T10:01:21.263+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Enabled cipher suites:[TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256, TLS_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_DHE_DSS_WITH_AES_256_GCM_SHA384, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_DSS_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256, TLS_DHE_RSA_WITH_AES_256_CBC_SHA256, TLS_DHE_DSS_WITH_AES_256_CBC_SHA256, TLS_DHE_RSA_WITH_AES_128_CBC_SHA256, TLS_DHE_DSS_WITH_AES_128_CBC_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_EMPTY_RENEGOTIATION_INFO_SCSV]
+2026-11-28T10:01:21.263+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Starting handshake
+2026-11-28T10:01:21.331+0000 [DEBUG] [jdk.event.security] X509Certificate: Alg:SHA256withRSA, Serial:19:f8:72:db:db:22:f2:aa:56:8b:57:79:b9:20:f4:19:74:cf:97:cc, Subject:CN=127.0.0.1, Issuer:CN=127.0.0.1, Key type:RSA, Length:2048, Cert Id:1479337951, Valid from:11/28/26, 10:01 AM, Valid until:11/28/27, 10:01 AM
+2026-11-28T10:01:21.346+0000 [DEBUG] [jdk.event.security]  TLSHandshake: 127.0.0.1:36957, TLSv1.3, TLS_AES_256_GCM_SHA384, 1479337951
+2026-11-28T10:01:21.346+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Secure session established
+2026-11-28T10:01:21.346+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  negotiated protocol: TLSv1.3
+2026-11-28T10:01:21.346+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  negotiated cipher suite: TLS_AES_256_GCM_SHA384
+2026-11-28T10:01:21.346+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  peer principal: CN=127.0.0.1
+2026-11-28T10:01:21.346+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  peer alternative names: [127.0.0.1]
+2026-11-28T10:01:21.346+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  issuer principal: CN=127.0.0.1
+2026-11-28T10:01:21.348+0000 [DEBUG] [org.apache.http.impl.conn.DefaultHttpClientConnectionOperator] Connection established 127.0.0.1:43110<->127.0.0.1:36957
+2026-11-28T10:01:21.348+0000 [DEBUG] [org.apache.http.impl.conn.DefaultManagedHttpClientConnection] http-outgoing-0: set socket timeout to 30000
+2026-11-28T10:01:21.348+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Executing request GET /ivy/group/thing/1.0/ivy-1.0.xml HTTP/1.1
+2026-11-28T10:01:21.348+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Target auth state: UNCHALLENGED
+2026-11-28T10:01:21.349+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Proxy auth state: UNCHALLENGED
+2026-11-28T10:01:21.362+0000 [DEBUG] [org.gradle.internal.resource.transport.http.HttpResponseResource] Attempting to download resource https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml.
+2026-11-28T10:01:21.364+0000 [INFO] [org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor] Downloading https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml to <WORKDIR>/ivy-include-tls-untrusted-gradle-home/.tmp/gradle_download17832960697594167829bin
+2026-11-28T10:01:21.364+0000 [DEBUG] [org.apache.http.impl.conn.DefaultManagedHttpClientConnection] http-outgoing-0: Close connection
+2026-11-28T10:01:21.367+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Connection discarded
+2026-11-28T10:01:21.367+0000 [DEBUG] [org.apache.http.impl.conn.PoolingHttpClientConnectionManager] Connection released: [id: 0][route: {s}->https://127.0.0.1:36957][total available: 0; route allocated: 0 of 20; total allocated: 0 of 80]
+2026-11-28T10:01:21.368+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Download https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml' completed
+2026-11-28T10:01:21.390+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'ivy.default.settings.dir' to 'jar:file:<WORKDIR>/gradle-9.9.2/lib/plugins/ivy-2.5.3.jar!/org/apache/ivy/core/settings'
+2026-11-28T10:01:21.391+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'ivy.basedir' to '<WORKDIR>/ivy-include-tls-untrusted-gradle-home/daemon/9.9.2/.'
+2026-11-28T10:01:21.391+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'ivy.default.conf.dir' to 'jar:file:<WORKDIR>/gradle-9.9.2/lib/plugins/ivy-2.5.3.jar!/org/apache/ivy/core/settings'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'idea.io.use.nio2' to 'true'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.specification.version' to '21'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'javax.net.ssl.trustStorePassword' to 'changeit'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'sun.jnu.encoding' to 'UTF-8'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'sun.arch.data.model' to '64'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vendor.url' to 'https://ubuntu.com/'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'sun.boot.library.path' to '/usr/lib/jvm/java-21-openjdk-amd64/lib'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'sun.java.command' to 'org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.9.2'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'jdk.debug' to 'release'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.specification.vendor' to 'Oracle Corporation'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.version.date' to '2026-11-17'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.home' to '/usr/lib/jvm/java-21-openjdk-amd64'
+2026-11-28T10:01:21.417+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'file.separator' to '/'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vm.compressedOopsMode' to '32-bit'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'line.separator' to '
+'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vm.specification.vendor' to 'Oracle Corporation'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.specification.name' to 'Java Platform API Specification'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'javax.net.ssl.trustStore' to '<WORKDIR>/truststore.p12'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'sun.management.compiler' to 'HotSpot 64-Bit Tiered Compilers'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.runtime.version' to '21.0.13.1+2-1-24.04.1-Ubuntu'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'user.name' to 'root'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'file.encoding' to 'UTF-8'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.io.tmpdir' to '/tmp'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.version' to '21.0.13.1'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vm.specification.name' to 'Java Virtual Machine Specification'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'native.encoding' to 'UTF-8'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.library.path' to '/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'stderr.encoding' to 'UTF-8'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vendor' to 'Ubuntu'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'sun.io.unicode.encoding' to 'UnicodeLittle'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'library.jansi.path' to '<WORKDIR>/ivy-include-tls-untrusted-gradle-home/native/jansi/2.4.2/Linux/x86_64'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.class.path' to '<WORKDIR>/gradle-9.9.2/lib/gradle-daemon-main-9.9.2.jar'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vm.vendor' to 'Ubuntu'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'user.variant' to ''
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'user.timezone' to 'Etc/UTC'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vm.specification.version' to '21'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'os.name' to 'Linux'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'user.country' to 'US'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'sun.java.launcher' to 'SUN_STANDARD'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'sun.cpu.endian' to 'little'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'user.home' to '/root'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'user.language' to 'en'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'org.gradle.appname' to 'gradle'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'stdout.encoding' to 'UTF-8'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'path.separator' to ':'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'os.version' to '6.18.44-fc-v880'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.runtime.name' to 'OpenJDK Runtime Environment'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vm.name' to 'OpenJDK 64-Bit Server VM'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vendor.url.bug' to 'https://bugs.launchpad.net/ubuntu/+source/openjdk-21'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'user.dir' to '<WORKDIR>/ivy-include-tls-untrusted-project'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'os.arch' to 'amd64'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vm.info' to 'mixed mode, sharing'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.vm.version' to '21.0.13.1+2-1-24.04.1-Ubuntu'
+2026-11-28T10:01:21.418+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.IvyLoggingAdaper] setting 'java.class.version' to '65.0'
+2026-11-28T10:01:21.462+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser] post 1.3 ivy file: using exact as default matcher
+2026-11-28T10:01:21.478+0000 [DEBUG] [jdk.event.security] X509Certificate: Alg:SHA256withRSA, Serial:19:f8:72:db:db:22:f2:aa:56:8b:57:79:b9:20:f4:19:74:cf:97:cc, Subject:CN=127.0.0.1, Issuer:CN=127.0.0.1, Key type:RSA, Length:2048, Cert Id:1479337951, Valid from:11/28/26, 10:01 AM, Valid until:11/28/27, 10:01 AM
+2026-11-28T10:01:21.490+0000 [DEBUG] [jdk.event.security] X509Certificate: Alg:SHA256withRSA, Serial:15:36:3d:f2:26:f3:99:da:f2:5b:5f:8c:ee:b9:21:34:be:6f:4b:2c, Subject:CN=127.0.0.1, Issuer:CN=127.0.0.1, Key type:RSA, Length:2048, Cert Id:4081126101, Valid from:11/28/26, 10:01 AM, Valid until:11/28/27, 10:01 AM
+2026-11-28T10:01:21.501+0000 [DEBUG] [org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver] Loading https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.pom
+2026-11-28T10:01:21.501+0000 [DEBUG] [org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor] Constructing external resource: https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.pom
+2026-11-28T10:01:21.505+0000 [DEBUG] [org.gradle.internal.resource.transport.http.HttpResourceAccessor] Constructing external resource: https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.pom
+2026-11-28T10:01:21.505+0000 [DEBUG] [org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient] Performing HTTP GET: https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.pom
+2026-11-28T10:01:21.506+0000 [DEBUG] [org.apache.http.client.protocol.RequestAddCookies] CookieSpec selected: default
+2026-11-28T10:01:21.506+0000 [DEBUG] [org.apache.http.client.protocol.RequestAuthCache] Auth cache not set in the context
+2026-11-28T10:01:21.506+0000 [DEBUG] [org.apache.http.impl.conn.PoolingHttpClientConnectionManager] Connection request: [route: {s}->https://127.0.0.1:46561][total available: 0; route allocated: 0 of 20; total allocated: 0 of 80]
+2026-11-28T10:01:21.506+0000 [DEBUG] [org.apache.http.impl.conn.PoolingHttpClientConnectionManager] Connection leased: [id: 1][route: {s}->https://127.0.0.1:46561][total available: 0; route allocated: 1 of 20; total allocated: 1 of 80]
+2026-11-28T10:01:21.507+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Opening connection {s}->https://127.0.0.1:46561
+2026-11-28T10:01:21.507+0000 [DEBUG] [org.apache.http.impl.conn.DefaultHttpClientConnectionOperator] Connecting to /127.0.0.1:46561
+2026-11-28T10:01:21.507+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Connecting socket to /127.0.0.1:46561 with timeout 30000
+2026-11-28T10:01:21.507+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Enabled protocols: [TLSv1.2, TLSv1.3]
+2026-11-28T10:01:21.507+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Enabled cipher suites:[TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256, TLS_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_DHE_DSS_WITH_AES_256_GCM_SHA384, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_DSS_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256, TLS_DHE_RSA_WITH_AES_256_CBC_SHA256, TLS_DHE_DSS_WITH_AES_256_CBC_SHA256, TLS_DHE_RSA_WITH_AES_128_CBC_SHA256, TLS_DHE_DSS_WITH_AES_128_CBC_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_EMPTY_RENEGOTIATION_INFO_SCSV]
+2026-11-28T10:01:21.507+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Starting handshake
+2026-11-28T10:01:21.512+0000 [DEBUG] [jdk.event.security] X509Certificate: Alg:SHA256withRSA, Serial:19:f8:72:db:db:22:f2:aa:56:8b:57:79:b9:20:f4:19:74:cf:97:cc, Subject:CN=127.0.0.1, Issuer:CN=127.0.0.1, Key type:RSA, Length:2048, Cert Id:1479337951, Valid from:11/28/26, 10:01 AM, Valid until:11/28/27, 10:01 AM
+2026-11-28T10:01:21.518+0000 [DEBUG] [jdk.event.security]  TLSHandshake: 127.0.0.1:46561, TLSv1.3, TLS_AES_256_GCM_SHA384, 1479337951
+2026-11-28T10:01:21.518+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Secure session established
+2026-11-28T10:01:21.518+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  negotiated protocol: TLSv1.3
+2026-11-28T10:01:21.518+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  negotiated cipher suite: TLS_AES_256_GCM_SHA384
+2026-11-28T10:01:21.518+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  peer principal: CN=127.0.0.1
+2026-11-28T10:01:21.518+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  peer alternative names: [127.0.0.1]
+2026-11-28T10:01:21.519+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  issuer principal: CN=127.0.0.1
+2026-11-28T10:01:21.519+0000 [DEBUG] [org.apache.http.impl.conn.DefaultHttpClientConnectionOperator] Connection established 127.0.0.1:48864<->127.0.0.1:46561
+2026-11-28T10:01:21.519+0000 [DEBUG] [org.apache.http.impl.conn.DefaultManagedHttpClientConnection] http-outgoing-1: set socket timeout to 30000
+2026-11-28T10:01:21.519+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Executing request GET /maven/group/thing/1.0/thing-1.0.pom HTTP/1.1
+2026-11-28T10:01:21.519+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Target auth state: UNCHALLENGED
+2026-11-28T10:01:21.519+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Proxy auth state: UNCHALLENGED
+2026-11-28T10:01:21.520+0000 [DEBUG] [org.gradle.internal.resource.transport.http.HttpResponseResource] Attempting to download resource https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.pom.
+2026-11-28T10:01:21.521+0000 [INFO] [org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor] Downloading https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.pom to <WORKDIR>/ivy-include-tls-untrusted-gradle-home/.tmp/gradle_download5628222724741078585bin
+2026-11-28T10:01:21.521+0000 [DEBUG] [org.apache.http.impl.conn.DefaultManagedHttpClientConnection] http-outgoing-1: Close connection
+2026-11-28T10:01:21.523+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Connection discarded
+2026-11-28T10:01:21.523+0000 [DEBUG] [org.apache.http.impl.conn.PoolingHttpClientConnectionManager] Connection released: [id: 1][route: {s}->https://127.0.0.1:46561][total available: 0; route allocated: 0 of 20; total allocated: 0 of 80]
+2026-11-28T10:01:21.524+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Download https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.pom' completed
+2026-11-28T10:01:21.562+0000 [DEBUG] [org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver] Metadata file found for module 'group:thing:1.0' in repository 'maven'.
+2026-11-28T10:01:21.568+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.modulecache.PersistentModuleMetadataCache] Recording module descriptor in cache: group:thing:1.0 [changing = false]
+2026-11-28T10:01:21.574+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver] Using group:thing:1.0 from Maven repository 'maven'
+2026-11-28T10:01:21.574+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver] Discarding resolve failure.
+org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve group:thing:1.0.
+Caused by: org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.MetaDataParseException: Could not parse Ivy file https://127.0.0.1:36957/ivy/group/thing/1.0/ivy-1.0.xml
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser$Parser.lambda$parse$0(IvyXmlModuleDescriptorParser.java:535)
+	at org.gradle.internal.resource.local.LocalFileStandInExternalResource.withContent(LocalFileStandInExternalResource.java:163)
+	at org.gradle.internal.resource.local.DefaultLocallyAvailableExternalResource.withContent(DefaultLocallyAvailableExternalResource.java:103)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser$Parser.parse(IvyXmlModuleDescriptorParser.java:528)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser.doParseDescriptor(IvyXmlModuleDescriptorParser.java:129)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.AbstractModuleDescriptorParser.parseDescriptor(AbstractModuleDescriptorParser.java:50)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.AbstractModuleDescriptorParser.parseMetaData(AbstractModuleDescriptorParser.java:45)
+	at org.gradle.api.internal.artifacts.ivyservice.IvyContextualMetaDataParser.lambda$parseMetaData$0(IvyContextualMetaDataParser.java:39)
+	at org.gradle.api.internal.artifacts.ivyservice.DefaultIvyContextManager.withIvy(DefaultIvyContextManager.java:64)
+	at org.gradle.api.internal.artifacts.ivyservice.IvyContextualMetaDataParser.parseMetaData(IvyContextualMetaDataParser.java:38)
+	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultIvyDescriptorMetadataSource.parseMetaDataFromResource(DefaultIvyDescriptorMetadataSource.java:52)
+	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.parseMetaDataFromArtifact(AbstractRepositoryMetadataSource.java:82)
+	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.create(AbstractRepositoryMetadataSource.java:69)
+	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultIvyDescriptorMetadataSource.create(DefaultIvyDescriptorMetadataSource.java:38)
+	at org.gradle.api.internal.artifacts.repositories.metadata.RedirectingGradleMetadataModuleMetadataSource.create(RedirectingGradleMetadataModuleMetadataSource.java:51)
+	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.resolveStaticDependency(ExternalResourceResolver.java:248)
+	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.doResolveComponentMetaData(ExternalResourceResolver.java:243)
+	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver$RemoteRepositoryAccess.resolveComponentMetaData(ExternalResourceResolver.java:447)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaDataAndCache(CachingModuleComponentRepository.java:401)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaData(CachingModuleComponentRepository.java:395)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$resolveComponentMetaData$0(ErrorHandlingModuleComponentRepository.java:162)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$tryResolveAndMaybeDisable$0(ErrorHandlingModuleComponentRepository.java:237)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:255)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:236)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.performOperationWithRetries(ErrorHandlingModuleComponentRepository.java:214)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.resolveComponentMetaData(ErrorHandlingModuleComponentRepository.java:161)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.process(ComponentMetaDataResolveState.java:70)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.resolve(ComponentMetaDataResolveState.java:62)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:163)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:142)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolveModule(RepositoryChainComponentMetaDataResolver.java:112)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.lambda$createValueContainerFor$0(RepositoryChainComponentMetaDataResolver.java:82)
+	at org.gradle.internal.model.CalculatedValueContainerFactory$SupplierBackedCalculator.calculateValue(CalculatedValueContainerFactory.java:72)
+	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.lambda$attachValue$0(CalculatedValueContainer.java:222)
+	at org.gradle.internal.Try.ofFailable(Try.java:46)
+	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.attachValue(CalculatedValueContainer.java:217)
+	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:190)
+	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:181)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolve(RepositoryChainComponentMetaDataResolver.java:74)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.ComponentResolversChain$ComponentMetaDataResolverChain.resolve(ComponentResolversChain.java:91)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.resolve(ComponentState.java:221)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.getResolveStateOrNull(ComponentState.java:170)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.EdgeState.calculateTargetNodes(EdgeState.java:333)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.EdgeState.attachToTargetNodes(EdgeState.java:264)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DependencyGraphBuilder.attachToTargetRevisionsSerially(DependencyGraphBuilder.java:301)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DependencyGraphBuilder.resolveEdges(DependencyGraphBuilder.java:221)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DependencyGraphBuilder.traverseGraph(DependencyGraphBuilder.java:198)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DependencyGraphBuilder.resolve(DependencyGraphBuilder.java:162)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.DependencyGraphResolver.resolve(DependencyGraphResolver.java:111)
+	at org.gradle.api.internal.artifacts.ivyservice.ResolutionExecutor.doResolve(ResolutionExecutor.java:420)
+	at org.gradle.api.internal.artifacts.ivyservice.ResolutionExecutor.resolveGraph(ResolutionExecutor.java:310)
+	at org.gradle.api.internal.artifacts.ivyservice.ShortCircuitingResolutionExecutor.resolveGraph(ShortCircuitingResolutionExecutor.java:89)
+	at org.gradle.api.internal.artifacts.ivyservice.DefaultConfigurationResolver.resolveGraph(DefaultConfigurationResolver.java:142)
+	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration$1.call(DefaultConfiguration.java:684)
+	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration$1.call(DefaultConfiguration.java:676)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration.resolveGraphInBuildOperation(DefaultConfiguration.java:676)
+	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration.lambda$resolveExclusivelyIfRequired$0(DefaultConfiguration.java:668)
+	at org.gradle.internal.model.DefaultCalculatedModelValue.update(DefaultCalculatedModelValue.java:69)
+	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration.resolveExclusivelyIfRequired(DefaultConfiguration.java:663)
+	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration.resolveGraphIfRequired(DefaultConfiguration.java:656)
+	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration$ResolverResultsResolutionResultProvider.getValue(DefaultConfiguration.java:634)
+	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration$ResolverResultsResolutionResultProvider.getValue(DefaultConfiguration.java:620)
+	at org.gradle.api.internal.artifacts.configurations.ResolutionResultProvider$1.getValue(ResolutionResultProvider.java:54)
+	at org.gradle.api.internal.artifacts.configurations.ResolutionResultProviderBackedSelectedArtifactSet.visitArtifacts(ResolutionResultProviderBackedSelectedArtifactSet.java:50)
+	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.artifact.SelectedArtifactSet.visitFiles(SelectedArtifactSet.java:34)
+	at org.gradle.api.internal.artifacts.configurations.ResolutionBackedFileCollection.visitContents(ResolutionBackedFileCollection.java:75)
+	at org.gradle.api.internal.file.AbstractFileCollection.getFiles(AbstractFileCollection.java:122)
+	at org.gradle.api.internal.file.AbstractFileCollection.iterator(AbstractFileCollection.java:163)
+	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration.iterator(DefaultConfiguration.java:534)
+	at org.gradle.api.internal.file.AbstractFileCollection.getSingleFile(AbstractFileCollection.java:150)
+	at org.gradle.api.internal.artifacts.configurations.DefaultLegacyConfiguration_Decorated.getSingleFile(Unknown Source)
+	at java.base@21.0.13.1/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base@21.0.13.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+	at groovy.lang.MetaBeanProperty.getProperty(MetaBeanProperty.java:60)
+	at org.gradle.internal.metaobject.BeanDynamicObject$MetaClassAdapter.getProperty(BeanDynamicObject.java:268)
+	at org.gradle.internal.metaobject.BeanDynamicObject.tryGetProperty(BeanDynamicObject.java:204)
+	at org.gradle.internal.metaobject.CompositeDynamicObject.tryGetProperty(CompositeDynamicObject.java:60)
+	at org.gradle.internal.extensibility.ExtensibleDynamicObject.tryGetProperty(ExtensibleDynamicObject.java:280)
+	at org.gradle.internal.metaobject.AbstractDynamicObject.getProperty(AbstractDynamicObject.java:61)
+	at org.gradle.api.internal.artifacts.configurations.DefaultLegacyConfiguration_Decorated.getProperty(Unknown Source)
+	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:321)
+	at build_29bzno6ifz2rgukg4q9kpr491$_run_closure4$_closure10.doCall$original(<WORKDIR>/ivy-include-tls-untrusted-project/build.gradle:10)
+	at build_29bzno6ifz2rgukg4q9kpr491$_run_closure4$_closure10.doCall(<WORKDIR>/ivy-include-tls-untrusted-project/build.gradle)
+	at java.base@21.0.13.1/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base@21.0.13.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:280)
+	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1009)
+	at groovy.lang.Closure.call(Closure.java:433)
+	at groovy.lang.Closure.call(Closure.java:422)
+	at org.gradle.api.internal.AbstractTask$ClosureTaskAction.doExecute(AbstractTask.java:813)
+	at org.gradle.api.internal.AbstractTask$ClosureTaskAction.lambda$execute$0(AbstractTask.java:800)
+	at org.gradle.internal.code.DefaultUserCodeApplicationContext$DefaultApplication.reapply(DefaultUserCodeApplicationContext.java:211)
+	at org.gradle.api.internal.AbstractTask$ClosureTaskAction.execute(AbstractTask.java:800)
+	at org.gradle.api.internal.AbstractTask$ClosureTaskAction.execute(AbstractTask.java:776)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:274)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:259)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:242)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:225)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:191)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at java.base@21.0.13.1/java.util.Optional.orElseGet(Optional.java:364)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:78)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:64)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:104)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:64)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:85)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:320)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at java.base@21.0.13.1/java.util.Optional.orElseGet(Optional.java:364)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeTrackingTaskIdentity(DefaultTaskNodeExecutor.java:332)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeFinalizingProperties(DefaultTaskNodeExecutor.java:318)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithFallbackOperationId(DefaultTaskNodeExecutor.java:197)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithLifecycle(DefaultTaskNodeExecutor.java:171)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.access$000(DefaultTaskNodeExecutor.java:67)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor$1.run(DefaultTaskNodeExecutor.java:136)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.execute(DefaultTaskNodeExecutor.java:133)
+	at org.gradle.execution.plan.LocalTaskNode.execute(LocalTaskNode.java:229)
+	at org.gradle.execution.DefaultBuildWorkExecutor.lambda$executePlan$0(DefaultBuildWorkExecutor.java:153)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.lambda$execute$0(DefaultPlanExecutor.java:476)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:475)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:392)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.IllegalStateException: Can't overwrite cause with javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path validation failed: java.security.cert.CertPathValidatorException: Path does not chain with any of the trust anchors
+	at java.base/java.lang.Throwable.initCause(Throwable.java:464)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser$Parser.startElement(IvyXmlModuleDescriptorParser.java:654)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.AbstractSAXParser.startElement(AbstractSAXParser.java:518)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.AbstractXMLDocumentParser.emptyElement(AbstractXMLDocumentParser.java:183)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl.scanStartElement(XMLNSDocumentScannerImpl.java:353)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$FragmentContentDriver.next(XMLDocumentFragmentScannerImpl.java:2726)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentScannerImpl.next(XMLDocumentScannerImpl.java:605)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl.next(XMLNSDocumentScannerImpl.java:114)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl.scanDocument(XMLDocumentFragmentScannerImpl.java:542)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.XML11Configuration.parse(XML11Configuration.java:889)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.XML11Configuration.parse(XML11Configuration.java:825)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.XMLParser.parse(XMLParser.java:141)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.AbstractSAXParser.parse(AbstractSAXParser.java:1224)
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.SAXParserImpl$JAXPSAXParser.parse(SAXParserImpl.java:637)
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.SAXParserImpl.parse(SAXParserImpl.java:326)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser$ParserHelper.parse(IvyXmlModuleDescriptorParser.java:1394)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser$Parser.lambda$parse$0(IvyXmlModuleDescriptorParser.java:533)
+	... 229 more
+Caused by: org.xml.sax.SAXException: Problem occurred while parsing ivy file: (certificate_unknown) PKIX path validation failed: java.security.cert.CertPathValidatorException: Path does not chain with any of the trust anchors
+javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path validation failed: java.security.cert.CertPathValidatorException: Path does not chain with any of the trust anchors
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser$Parser.startElement(IvyXmlModuleDescriptorParser.java:653)
+	... 244 more
+Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path validation failed: java.security.cert.CertPathValidatorException: Path does not chain with any of the trust anchors
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:383)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:326)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:321)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1287)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1164)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1107)
+	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:393)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:448)
+	at java.base/sun.security.ssl.TransportContext.dispatch(TransportContext.java:206)
+	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:172)
+	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1505)
+	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1420)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:455)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:426)
+	at java.base/sun.net.www.protocol.https.HttpsClient.afterConnect(HttpsClient.java:593)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:190)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1707)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1632)
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531)
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307)
+	at org.apache.ivy.util.url.BasicURLHandler.checkStatusCode(BasicURLHandler.java:163)
+	at org.apache.ivy.util.url.BasicURLHandler.openStream(BasicURLHandler.java:209)
+	at org.apache.ivy.util.url.BasicURLHandler.openStream(BasicURLHandler.java:186)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser$ParserHelper.parse(IvyXmlModuleDescriptorParser.java:1371)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser$Parser.includeConfStarted(IvyXmlModuleDescriptorParser.java:841)
+	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.IvyXmlModuleDescriptorParser$Parser.startElement(IvyXmlModuleDescriptorParser.java:644)
+	... 244 more
+Caused by: sun.security.validator.ValidatorException: PKIX path validation failed: java.security.cert.CertPathValidatorException: Path does not chain with any of the trust anchors
+	at java.base/sun.security.validator.PKIXValidator.doValidate(PKIXValidator.java:318)
+	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:267)
+	at java.base/sun.security.validator.Validator.validate(Validator.java:256)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:230)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:132)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1271)
+	... 267 more
+Caused by: java.security.cert.CertPathValidatorException: Path does not chain with any of the trust anchors
+	at java.base/sun.security.provider.certpath.PKIXCertPathValidator.validate(PKIXCertPathValidator.java:157)
+	at java.base/sun.security.provider.certpath.PKIXCertPathValidator.engineValidate(PKIXCertPathValidator.java:83)
+	at java.base/java.security.cert.CertPathValidator.validate(CertPathValidator.java:309)
+	at java.base/sun.security.validator.PKIXValidator.doValidate(PKIXValidator.java:313)
+	... 272 more
+2026-11-28T10:01:21.608+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Resolve dependencies of :probe' completed
+2026-11-28T10:01:21.611+0000 [DEBUG] [org.gradle.internal.component.model.LoggingAttributeMatchingExplanationBuilder] Selected match {artifactType=jar, org.gradle.status=release} from candidates [{artifactType=jar, org.gradle.status=release}] for {}
+2026-11-28T10:01:21.625+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Creating new cache for metadata-2.107/module-artifact, path <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2/metadata-2.107/module-artifact.bin, access org.gradle.cache.internal.DefaultCacheCoordinator@70f4691
+2026-11-28T10:01:21.625+0000 [DEBUG] [org.gradle.cache.internal.btree.BTreePersistentIndexedCache] Opening cache module-artifact.bin (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2/metadata-2.107/module-artifact.bin)
+2026-11-28T10:01:21.626+0000 [DEBUG] [org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver] Loading https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.jar
+2026-11-28T10:01:21.626+0000 [DEBUG] [org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor] Constructing external resource: https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.jar
+2026-11-28T10:01:21.627+0000 [DEBUG] [org.gradle.internal.resource.transport.http.HttpResourceAccessor] Constructing external resource: https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.jar
+2026-11-28T10:01:21.627+0000 [DEBUG] [org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient] Performing HTTP GET: https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.jar
+2026-11-28T10:01:21.627+0000 [DEBUG] [org.apache.http.client.protocol.RequestAddCookies] CookieSpec selected: default
+2026-11-28T10:01:21.627+0000 [DEBUG] [org.apache.http.client.protocol.RequestAuthCache] Auth cache not set in the context
+2026-11-28T10:01:21.627+0000 [DEBUG] [org.apache.http.impl.conn.PoolingHttpClientConnectionManager] Connection request: [route: {s}->https://127.0.0.1:46561][total available: 0; route allocated: 0 of 20; total allocated: 0 of 80]
+2026-11-28T10:01:21.628+0000 [DEBUG] [org.apache.http.impl.conn.PoolingHttpClientConnectionManager] Connection leased: [id: 2][route: {s}->https://127.0.0.1:46561][total available: 0; route allocated: 1 of 20; total allocated: 1 of 80]
+2026-11-28T10:01:21.628+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Opening connection {s}->https://127.0.0.1:46561
+2026-11-28T10:01:21.628+0000 [DEBUG] [org.apache.http.impl.conn.DefaultHttpClientConnectionOperator] Connecting to /127.0.0.1:46561
+2026-11-28T10:01:21.628+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Connecting socket to /127.0.0.1:46561 with timeout 30000
+2026-11-28T10:01:21.628+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Enabled protocols: [TLSv1.2, TLSv1.3]
+2026-11-28T10:01:21.628+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Enabled cipher suites:[TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256, TLS_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_DHE_DSS_WITH_AES_256_GCM_SHA384, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_DSS_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256, TLS_DHE_RSA_WITH_AES_256_CBC_SHA256, TLS_DHE_DSS_WITH_AES_256_CBC_SHA256, TLS_DHE_RSA_WITH_AES_128_CBC_SHA256, TLS_DHE_DSS_WITH_AES_128_CBC_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_EMPTY_RENEGOTIATION_INFO_SCSV]
+2026-11-28T10:01:21.628+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Starting handshake
+2026-11-28T10:01:21.632+0000 [DEBUG] [jdk.event.security]  TLSHandshake: 127.0.0.1:46561, TLSv1.3, TLS_AES_256_GCM_SHA384, 1479337951
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory] Secure session established
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  negotiated protocol: TLSv1.3
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  negotiated cipher suite: TLS_AES_256_GCM_SHA384
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  peer principal: CN=127.0.0.1
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  peer alternative names: [127.0.0.1]
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.conn.ssl.SSLConnectionSocketFactory]  issuer principal: CN=127.0.0.1
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.impl.conn.DefaultHttpClientConnectionOperator] Connection established 127.0.0.1:48870<->127.0.0.1:46561
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.impl.conn.DefaultManagedHttpClientConnection] http-outgoing-2: set socket timeout to 30000
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Executing request GET /maven/group/thing/1.0/thing-1.0.jar HTTP/1.1
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Target auth state: UNCHALLENGED
+2026-11-28T10:01:21.633+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Proxy auth state: UNCHALLENGED
+2026-11-28T10:01:21.634+0000 [DEBUG] [org.gradle.internal.resource.transport.http.HttpResponseResource] Attempting to download resource https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.jar.
+2026-11-28T10:01:21.634+0000 [INFO] [org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor] Downloading https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.jar to <WORKDIR>/ivy-include-tls-untrusted-gradle-home/.tmp/gradle_download17453955229545268200bin
+2026-11-28T10:01:21.634+0000 [DEBUG] [org.apache.http.impl.conn.DefaultManagedHttpClientConnection] http-outgoing-2: Close connection
+2026-11-28T10:01:21.634+0000 [DEBUG] [org.apache.http.impl.execchain.MainClientExec] Connection discarded
+2026-11-28T10:01:21.634+0000 [DEBUG] [org.apache.http.impl.conn.PoolingHttpClientConnectionManager] Connection released: [id: 2][route: {s}->https://127.0.0.1:46561][total available: 0; route allocated: 0 of 20; total allocated: 0 of 80]
+2026-11-28T10:01:21.635+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Download https://127.0.0.1:46561/maven/group/thing/1.0/thing-1.0.jar' completed
+2026-11-28T10:01:21.635+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository] Downloaded artifact 'thing-1.0.jar (group:thing:1.0)' from resolver: maven
+2026-11-28T10:01:21.636+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Resolve thing-1.0.jar (group:thing:1.0)' completed
+2026-11-28T10:01:21.637+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Resolve files of configuration ':probe'' completed
+2026-11-28T10:01:21.639+0000 [QUIET] [system.out] <WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/modules-2/files-2.1/group/thing/1.0/ab5dcd5c11110980559bb93a46c69e11222583a4/thing-1.0.jar
+2026-11-28T10:01:21.640+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Execute doLast {} action for :probe' completed
+2026-11-28T10:01:21.641+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Executing task ':probe'' completed
+2026-11-28T10:01:21.641+0000 [DEBUG] [org.gradle.internal.vfs.impl.AbstractVirtualFileSystem] Invalidating VFS paths: []
+2026-11-28T10:01:21.643+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Task :probe'
+2026-11-28T10:01:21.643+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Task :probe' completed
+2026-11-28T10:01:21.643+0000 [DEBUG] [org.gradle.execution.plan.DefaultFinalizedExecutionPlan] Node :probe completed, executed: true
+2026-11-28T10:01:21.643+0000 [DEBUG] [org.gradle.execution.plan.DefaultFinalizedExecutionPlan] Node :probe finished executing
+2026-11-28T10:01:21.643+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: released lock on state of build :
+2026-11-28T10:01:21.643+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: released lock on task execution for build :
+2026-11-28T10:01:21.646+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: released lock on worker lease
+2026-11-28T10:01:21.646+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: acquired lock on worker lease
+2026-11-28T10:01:21.646+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: released lock on worker lease
+2026-11-28T10:01:21.647+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: acquired lock on worker lease
+2026-11-28T10:01:21.647+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: released lock on worker lease
+2026-11-28T10:01:21.663+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] included builds: acquired lock on worker lease
+2026-11-28T10:01:21.663+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Run tasks'
+2026-11-28T10:01:21.663+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Run tasks' completed
+2026-11-28T10:01:21.664+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] included builds: released lock on worker lease
+2026-11-28T10:01:21.664+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: acquired lock on worker lease
+2026-11-28T10:01:21.664+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: released lock on worker lease
+2026-11-28T10:01:21.664+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: acquired lock on worker lease
+2026-11-28T10:01:21.664+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: released lock on worker lease
+2026-11-28T10:01:21.664+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: acquired lock on worker lease
+2026-11-28T10:01:21.664+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: released lock on worker lease
+2026-11-28T10:01:21.667+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: acquired lock on worker lease
+2026-11-28T10:01:21.667+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Run main tasks'
+2026-11-28T10:01:21.667+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Run main tasks' completed
+2026-11-28T10:01:21.670+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Finish root build tree' started
+2026-11-28T10:01:21.675+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: acquired lock on state of build :
+2026-11-28T10:01:21.675+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: released lock on state of build :
+2026-11-28T10:01:21.675+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: acquired lock on worker lease
+2026-11-28T10:01:21.675+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker: released lock on worker lease
+2026-11-28T10:01:21.675+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: acquired lock on worker lease
+2026-11-28T10:01:21.676+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 3: released lock on worker lease
+2026-11-28T10:01:21.676+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: acquired lock on worker lease
+2026-11-28T10:01:21.676+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Execution worker Thread 2: released lock on worker lease
+2026-11-28T10:01:21.680+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Finish root build tree'
+2026-11-28T10:01:21.680+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Finish root build tree' completed
+2026-11-28T10:01:21.701+0000 [LIFECYCLE] [org.gradle.internal.buildevents.BuildResultLogger] 
+2026-11-28T10:01:21.703+0000 [LIFECYCLE] [org.gradle.internal.buildevents.BuildResultLogger] BUILD SUCCESSFUL in 4s
+2026-11-28T10:01:21.704+0000 [LIFECYCLE] [org.gradle.internal.buildevents.TaskExecutionStatisticsReporter] 1 actionable task: 1 executed
+2026-11-28T10:01:21.706+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Build finished for file system watching' started
+2026-11-28T10:01:21.710+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Build finished for file system watching'
+2026-11-28T10:01:21.710+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Build finished for file system watching' completed
+2026-11-28T10:01:21.710+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Develocity plugin build finished' started
+2026-11-28T10:01:21.710+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Develocity plugin build finished'
+2026-11-28T10:01:21.710+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Develocity plugin build finished' completed
+2026-11-28T10:01:21.711+0000 [LIFECYCLE] [org.gradle.internal.cc.impl.promo.ConfigurationCachePromoHandler] Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+2026-11-28T10:01:21.715+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Releasing file lock for cache directory md-supplier (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-supplier)
+2026-11-28T10:01:21.716+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on cache directory md-supplier (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-supplier).
+2026-11-28T10:01:21.719+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Releasing file lock for Build Output Cleanup Cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/buildOutputCleanup)
+2026-11-28T10:01:21.719+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on Build Output Cleanup Cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/buildOutputCleanup).
+2026-11-28T10:01:21.720+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Releasing file lock for execution history cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/executionHistory)
+2026-11-28T10:01:21.720+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on execution history cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/executionHistory).
+2026-11-28T10:01:21.723+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Releasing file lock for cache directory md-rule (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-rule)
+2026-11-28T10:01:21.723+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on cache directory md-rule (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/md-rule).
+2026-11-28T10:01:21.726+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.resolveengine.store.CachedStoreFactory] Resolution result cache closed. Cache reads: 0, disk reads: 0 (avg: 0.0 secs, total: 0.0 secs)
+2026-11-28T10:01:21.726+0000 [DEBUG] [org.gradle.api.internal.artifacts.ivyservice.resolveengine.store.ResolutionResultsStoreFactory] Deleted 1 resolution results binary files in 0.001 secs
+2026-11-28T10:01:21.730+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Run build'
+2026-11-28T10:01:21.730+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Run build' completed
+2026-11-28T10:01:21.730+0000 [DEBUG] [org.gradle.internal.resources.AbstractTrackedResourceLock] Daemon worker: released lock on worker lease
+2026-11-28T10:01:21.732+0000 [DEBUG] [org.gradle.deployment.internal.DefaultDeploymentRegistry] Stopping 0 deployment handles
+2026-11-28T10:01:21.732+0000 [DEBUG] [org.gradle.deployment.internal.DefaultDeploymentRegistry] Stopped deployment handles
+2026-11-28T10:01:21.732+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Cache VCS Checkout Cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/vcs-1) was closed 0 times.
+2026-11-28T10:01:21.735+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Releasing file lock for file hash cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/fileHashes)
+2026-11-28T10:01:21.735+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on file hash cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/fileHashes).
+2026-11-28T10:01:21.735+0000 [DEBUG] [org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess] Releasing file lock for checksums cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums)
+2026-11-28T10:01:21.736+0000 [DEBUG] [org.gradle.cache.internal.btree.BTreePersistentIndexedCache] Closing cache md5-checksums.bin (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/md5-checksums.bin)
+2026-11-28T10:01:21.736+0000 [DEBUG] [org.gradle.cache.internal.btree.BTreePersistentIndexedCache] Closing cache sha1-checksums.bin (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums/sha1-checksums.bin)
+2026-11-28T10:01:21.736+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on checksums cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/checksums).
+2026-11-28T10:01:21.736+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Cache VCS metadata (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/vcsMetadata) was closed 0 times.
+2026-11-28T10:01:21.736+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Cache Compressed Files Expansion Cache (<WORKDIR>/ivy-include-tls-untrusted-project/.gradle/9.9.2/expanded) was closed 0 times.
+2026-11-28T10:01:21.737+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Deleting unused version-specific caches in <WORKDIR>/ivy-include-tls-untrusted-project/.gradle' started
+2026-11-28T10:01:21.742+0000 [DEBUG] [org.gradle.cache.internal.VersionSpecificCacheCleanupAction] Processed version-specific caches at <WORKDIR>/ivy-include-tls-untrusted-project/.gradle for cleanup in 0.004 secs
+2026-11-28T10:01:21.742+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Completing Build operation 'Deleting unused version-specific caches in <WORKDIR>/ivy-include-tls-untrusted-project/.gradle'
+2026-11-28T10:01:21.742+0000 [DEBUG] [org.gradle.internal.operations.DefaultBuildOperationRunner] Build operation 'Deleting unused version-specific caches in <WORKDIR>/ivy-include-tls-untrusted-project/.gradle' completed
+2026-11-28T10:01:21.748+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] The daemon has finished executing the build.
+2026-11-28T10:01:21.755+0000 [DEBUG] [org.gradle.launcher.daemon.client.DaemonClientConnection] thread 1: dispatching class org.gradle.launcher.daemon.protocol.CloseInput
+2026-11-28T10:01:21.756+0000 [DEBUG] [org.gradle.launcher.daemon.client.DaemonClient] Received result Success[value=org.gradle.launcher.exec.BuildActionResult@3e34ace1] from daemon DaemonInfo{pid=543, address=[6c63eef7-5c70-41ef-a452-7d55fbe992f3 port:41889, addresses:[/127.0.0.1]], state=Busy, lastBusy=1795860078394, context=DefaultDaemonContext[uid=d83a7428-8aa4-46f2-ae5f-710f875b4e1a,javaHome=/usr/lib/jvm/java-21-openjdk-amd64,javaVersion=21,javaVendor=Ubuntu,daemonRegistryDir=<WORKDIR>/truststore.p12,-Djavax.net.ssl.trustStorePassword=changeit,-Duser.country=US,-Duser.language=en,-Duser.variant]} (build should be done).
+2026-11-28T10:01:21.756+0000 [DEBUG] [org.gradle.launcher.daemon.client.DaemonClientConnection] thread 1: dispatching class org.gradle.launcher.daemon.protocol.Finished
+2026-11-28T10:01:21.758+0000 [DEBUG] [org.gradle.cache.internal.DefaultCacheCoordinator] Cache cache directory jvms (<WORKDIR>/ivy-include-tls-untrusted-gradle-home/caches/9.9.2/jvms) was closed 0 times.
+2026-11-28T10:01:21.758+0000 [LIFECYCLE] [org.gradle.launcher.cli.DebugLoggerWarningAction] 
+#############################################################################
+   WARNING WARNING WARNING WARNING WARNING WARNING WARNING WARNING WARNING
+
+   Debug level logging will leak security sensitive information!
+
+   For more details, please refer to https://docs.gradle.org/9.9.2/userguide/logging.html#sec:debug_security in the Gradle documentation.
+#############################################################################
+
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=<WORKDIR>/truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock

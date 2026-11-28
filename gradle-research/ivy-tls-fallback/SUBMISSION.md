@@ -77,10 +77,17 @@ Both triggers run inside `IvyXmlModuleDescriptorParser.Parser#parse()`, whose `w
 wraps any exception: `catch (Exception e) { throw new MetaDataParseException("Ivy file", getResource(), e); }`
 (`.../ivyresolve/parser/IvyXmlModuleDescriptorParser.java`, ~line 534).
 
-**Net effect:** for **any** failure of the nested fetch — TLS handshake failure, DNS/`UnknownHostException`,
-`ConnectException` (connection refused), `SocketTimeoutException`, connection reset, **and even HTTP
-4xx/5xx** — the causal chain contains a `MetaDataParseException` and no `HttpErrorStatusCodeException`.
-`isCriticalFailure` returns `false`, the first repository is never disabled, and fallback proceeds.
+**Net effect:** a **TLS/certificate failure** (`javax.net.ssl.SSLHandshakeException`) of the nested
+fetch produces a causal chain with a `MetaDataParseException` and **no** `HttpErrorStatusCodeException`,
+and — crucially — the exception is **not** a `java.net.SocketException`, so it is not retried or
+disabled by the connectivity-failure path either. `isCriticalFailure` therefore returns `false`, the
+first repository is never disabled, and fallback proceeds silently.
+
+This is specific to non-`SocketException` transport failures. A **connection-refused**
+(`java.net.ConnectException`, which *is* a `SocketException`) at the same endpoint is handled safely:
+Gradle retries it, disables the repository, and fails the build — no fallback (see Controls). DNS
+`UnknownHostException` is also a non-`SocketException` `IOException` and by the same logic would likely
+fall back, but that is not PoC-proven here and is not asserted.
 
 ## Two triggers (same root cause, same fix)
 
@@ -111,8 +118,10 @@ the first repository and resolve from the later repository. If the attacker cont
 the later repository, they substitute the artifact. For a **plugin**, the substituted code runs in
 `Plugin.apply` during configuration, before any requested task.
 
-Because the failure need not be a certificate problem (Finding above: connection-refused / DNS / 5xx
-all qualify), the attacker precondition is weaker than a TLS-only framing suggests.
+The attacker must induce a **TLS/certificate-class** failure specifically (e.g. present an untrusted
+certificate via a network position, or benefit from certificate expiry/misconfiguration) — merely
+dropping or refusing the connection does **not** trigger the fallback (it is retried and the build
+fails safely; see Controls).
 
 ## Impact
 
@@ -147,22 +156,34 @@ repo's code executed). `--debug` log shows `Using …:…:… from Maven reposit
 `Discarding resolve failure.` → `MetaDataParseException … Caused by: SSLHandshakeException … PKIX path
 validation failed`. See `poc/evidence/*-summary.json` and `*-run.log`.
 
-**Controls (prove causality and the GHSA-j5m7-59rp-24f5 distinction):**
+**Controls (prove causality, the exception-type boundary, and the GHSA-j5m7-59rp-24f5 distinction):**
 
-- Direct outer-repository TLS failure (`OUTER_BAD_CERT=1`) exits 1 with **no** fallback — the 9.8.1
-  fix holds for the direct case; this nested path is distinct.
+- **Direct** outer-repository TLS failure (`OUTER_BAD_CERT=1`) exits 1 with **no** fallback — the
+  9.8.1 fix holds for the direct case; this nested path is distinct.
+- **Connection-refused** at the nested endpoint (`INCLUDE_MODE=refused`, dead port) exits 1 with **no**
+  fallback: the log shows retries (`Waiting 1000ms before next retry`), then
+  `ConnectionFailureRepositoryDisabler … Repository … has been disabled … due to connectivity issues`,
+  then `Could not resolve group:thing:1.0`. This proves the defect is an **exception-type
+  classification gap** — a `SocketException` is retried/disabled correctly, while a non-`SocketException`
+  `SSLHandshakeException` wrapped in `MetaDataParseException` is not — not a flaw in nested fetching
+  generally.
 - Dependency verification (`VERIFY_WRONG=1`) blocks the substituted plugin JAR and exits 1 before
   `Plugin.apply` runs — verification is an effective mitigation when it pins the artifact.
+
+**Independent reproduction:** the TLS dependency fallback, the plugin code-execution variant, and the
+connection-refused control were all reproduced from scratch on Gradle 9.9.2 / OpenJDK 21 (Linux),
+separate from the original author's JDK 25 / macOS run.
 
 ## Suggested fix
 
 In `ResolveExceptionAnalyzer#isCriticalFailure`, before returning `false` for `isUnusableMetadata`,
 return `true` when a genuine transport failure appears anywhere in the causal chain. Gradle already
 owns `NetworkingIssueVerifier#isLikelyTransientNetworkingIssue(Throwable)` (which recurses the chain)
-but does not call it on this path; reuse it, and extend it to also cover `javax.net.ssl.SSLException`,
-`java.net.UnknownHostException`, and `java.net.ConnectException` (currently only `SocketException`,
-`SocketTimeoutException`, `NoHttpResponseException`, `ConnectionClosedException` are matched). This one
-classifier change closes both triggers at the root.
+but does not call it on this path. The specific gap, confirmed by the connection-refused control:
+`NetworkingIssueVerifier` matches `SocketException` (so `ConnectException`/`SocketTimeoutException` are
+already retried and disabled correctly) but **omits `javax.net.ssl.SSLException` and
+`java.net.UnknownHostException`** — the non-`SocketException` transport failures that slip through to
+the `MetaDataParseException` short-circuit. Treating those as critical closes both triggers at the root.
 
 Supporting symptom: the debug log also shows `IllegalStateException: Can't overwrite cause with …
 SSLHandshakeException`, a cause-chain-mangling during wrapping that hinders downstream inspection of
@@ -182,9 +203,11 @@ repository is never requested.
   already-downloaded bytes locally and does not inline-fetch; parents/BOMs resolve as separate
   dependency resolutions where transport errors surface correctly) and Gradle Module Metadata
   (`.module`, self-contained).
-- Tested only on Gradle 9.9.2 (macOS, OpenJDK 25). TLS is PoC-proven; the connection-refused / DNS /
-  HTTP-error broadening is inferred from code (the PoC harness supports an `INCLUDE_MODE=refused`
-  dead-port variant that would confirm it empirically).
+- Reproduced on Gradle 9.9.2 under both OpenJDK 25/macOS (original) and OpenJDK 21/Linux (independent).
+  The vulnerable case is a **TLS/certificate** failure (PoC-proven, dependency + plugin). The
+  connection-refused case is a proven **safe control** (build fails, no fallback). DNS
+  `UnknownHostException` is inferred (same exception-type logic) but not PoC-proven; HTTP-status
+  behavior of the bare-`URLConnection` fetch is not tested. Only the TLS case is asserted as the vuln.
 
 ## Relationship to prior art
 

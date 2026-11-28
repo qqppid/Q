@@ -8,7 +8,10 @@ Ivy parser.** The Ivy `<include url>` path in the report is one trigger of a bro
 
 ---
 
-## Finding A — the misclassification covers the ENTIRE failure spectrum of the nested fetch, not just TLS (strongest)
+## Finding A — the boundary is the exception TYPE: non-`SocketException` transport failures (TLS) fall back; `SocketException` ones (connection-refused) are handled safely
+
+> CORRECTED 2026-11-28 after direct reproduction. My earlier "any failure falls back" claim was
+> WRONG — `INCLUDE_MODE=refused` fails the build (exit 1), it does not fall back. See `VERIFICATION.md`.
 
 `ResolveExceptionAnalyzer.isCriticalFailure`
 (`platforms/software/dependency-management/src/main/java/org/gradle/internal/resolve/ResolveExceptionAnalyzer.java`):
@@ -29,23 +32,34 @@ which opens a **bare `java.net.URLConnection`** and, on `getInputStream()`, thro
 produces a `HttpErrorStatusCodeException`** — that type is only minted by Gradle's Apache-HttpClient
 transport, which `UrlExternalResource` does not use.
 
-Consequence: for *any* failure of the nested fetch — TLS handshake failure, DNS/`UnknownHostException`,
-`ConnectException` (connection refused), `SocketTimeoutException`, connection reset, **and even HTTP
-4xx/5xx** — the chain contains a `MetaDataParseException` and **no** `HttpErrorStatusCodeException`.
-So branch 1 is skipped, branch 2 returns `false` (non-critical), the first repository is never
-disabled, and resolution falls back to a later repository.
+But not every nested-fetch failure reaches branch 2, because an earlier layer handles some of them.
+Empirically (direct repro, `VERIFICATION.md`):
 
-**Impact vs. the report:** the report scopes this to TLS and to a network-positioned attacker who can
-swap/degrade the cert (AT:P, cert manipulation). Finding A shows the precondition is weaker — an
-attacker (or mere outage/DNS failure/misconfig) that makes the include endpoint *unreachable at all*
-yields the same fallback. Connection-refused / DNS failure can be easier to induce than a cert swap
-in some positions. This broadens the attack and pushes the AC/AT discussion toward "easier than the
-report states," not harder.
+- **`javax.net.ssl.SSLHandshakeException` (TLS/certificate) → falls back (VULNERABLE).** It is an
+  `SSLException`/`IOException`, **not** a `SocketException`, so
+  `NetworkingIssueVerifier.isLikelyTransientNetworkingIssue(...)` returns false → it is **not retried**
+  and **not disabled** → it reaches `isCriticalFailure`, where the wrapping `MetaDataParseException`
+  short-circuit returns `false` (non-critical) → silent fallback, exit 0.
+- **`java.net.ConnectException` (connection refused) → build fails, no fallback (SAFE).** It **is** a
+  `SocketException`, so it is treated as a transient connectivity issue → Gradle **retries** it
+  (`ErrorHandlingModuleComponentRepository…: Waiting 1000ms before next retry`), then disables the
+  repository (`ConnectionFailureRepositoryDisabler: Repository … has been disabled … due to
+  connectivity issues`), and the resolution **fails hard** (exit 1). Fallback never happens.
 
-**Evidence status:** TLS is PoC-proven in `evidence/`. The non-TLS variants are inferred from code.
-Note the dependency PoC already ships a connection-refused mode: `ivy-include-failure-probe.py`
-defaults to `INCLUDE_MODE=refused` (points the include at a dead loopback port). Capturing that run
-would empirically confirm the connection-refused variant. **TODO: capture `INCLUDE_MODE=refused` evidence.**
+So the precise boundary is the **exception type**: a transport failure that is *not* a
+`SocketException` and is *not* an `HttpErrorStatusCodeException`, once wrapped in
+`MetaDataParseException`, is misclassified as malformed metadata and triggers fallback. TLS/certificate
+failures are the clear case (PoC-proven). DNS `UnknownHostException` is also a non-`SocketException`
+`IOException`, so by the same logic it likely falls back too — **untested here; do not assert without a PoC.**
+
+**Impact vs. the report:** this does NOT broaden the attack to generic connectivity loss (I was wrong
+about that). It *confirms and sharpens* the report's TLS framing: the attacker must induce a
+TLS/certificate-class failure specifically (untrusted cert via MITM, protocol failure, expiry/
+misconfig), not merely drop the connection. AT:P (cert manipulation) stands.
+
+**Evidence status:** TLS dependency + plugin fallback, and the connection-refused control, are all
+reproduced directly on Gradle 9.9.2 / JDK 21 — see `VERIFICATION.md` and
+`evidence/verify-2026-11-28-jdk21/`.
 
 ## Finding B — second trigger in the same parser: `<extends location="https://…">`
 
@@ -86,10 +100,13 @@ transport check.
 
 Precise fix (sharper than the report's prose): in `isCriticalFailure`, before returning `false` for
 `isUnusableMetadata`, return `true` if a genuine transport exception is present anywhere in the chain.
-Secondary gap: `NetworkingIssueVerifier` itself omits `javax.net.ssl.SSLException`,
-`java.net.UnknownHostException`, and `java.net.ConnectException` — so even retry/criticality coverage
-under-counts TLS and DNS. Fixing both closes Finding A and Finding B at the root (one classifier
-change), independent of which parser feature fetched the resource.
+The real gap, confirmed by the connection-refused control (Finding A): `NetworkingIssueVerifier`
+matches `SocketException` (so `ConnectException`, `SocketTimeoutException` etc. are already handled —
+retried and disabled), but **omits `javax.net.ssl.SSLException` and `java.net.UnknownHostException`**,
+the non-`SocketException` transport failures. Those are exactly the ones that slip through to the
+`MetaDataParseException` short-circuit and fall back. Fixing the classifier to treat those as critical
+closes Finding A and Finding B at the root (one change), independent of which parser feature fetched
+the resource.
 
 Supporting symptom already in the logs: `evidence/ivy-include-tls-untrusted-run.log` shows
 `IllegalStateException: Can't overwrite cause with … SSLHandshakeException` — a cause-chain-mangling
@@ -118,6 +135,8 @@ Net: the vulnerable surface is confined to the Ivy parser's `<include url>` and 
 1. Re-center the report on the **classifier** (`ResolveExceptionAnalyzer` + `UrlExternalResource`'s
    bare `URLConnection`), with Ivy `<include>`/`<extends>` as two triggers — stronger and more general
    than "nested TLS include."
-2. Add the **connection-refused / non-TLS** framing (Finding A) — it weakens the attacker precondition.
-3. Offer the **one-line root fix** (Finding C) with the exact missing call and the exception types to add.
+2. Keep the **TLS/certificate framing** and add the **connection-refused control** (Finding A): it
+   proves the defect is an exception-type classification gap, not nested fetching in general, and it
+   localizes the fix to non-`SocketException` transport failures (`SSLException`/`UnknownHostException`).
+3. Offer the **one-change root fix** (Finding C) with the exact missing call and the exception types to add.
 4. Keep Finding D visible so triage sees the honest scope boundary.

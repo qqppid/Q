@@ -1,0 +1,41 @@
+{
+  "phase": "untrusted",
+  "verify_wrong": false,
+  "exit": 0,
+  "first_requests": [
+    [
+      "GET",
+      "/ivy/probe.marker/probe.marker.gradle.plugin/1.0/ivy-1.0.xml"
+    ],
+    [
+      "GET",
+      "/ivy/com.example/secondary-plugin/1.0/ivy-1.0.xml"
+    ]
+  ],
+  "second_requests": [
+    [
+      "GET",
+      "/maven/probe/marker/probe.marker.gradle.plugin/1.0/probe.marker.gradle.plugin-1.0.pom"
+    ],
+    [
+      "GET",
+      "/maven/probe/marker/probe.marker.gradle.plugin/1.0/probe.marker.gradle.plugin-1.0.jar"
+    ],
+    [
+      "GET",
+      "/maven/com/example/secondary-plugin/1.0/secondary-plugin-1.0.pom"
+    ],
+    [
+      "GET",
+      "/maven/com/example/secondary-plugin/1.0/secondary-plugin-1.0.jar"
+    ]
+  ],
+  "include_requests": [],
+  "include_url": "https://127.0.0.1:41027/configs.xml",
+  "descriptor_sha256": "0247b9ba51a7d09c95b1c8758bc4df624a99c1e1f20ccb542e96536473500997",
+  "trusted_apply": false,
+  "secondary_apply": true,
+  "verification_failure": false,
+  "settings_sha256": "213ca62a87136389d78bf5991ace06b64d6915bfc88b875fb8567293cf0caf1e",
+  "build_sha256": "0c48aa34690f31f1204a9b2cd2771ec3cbc48e5f218012f264352ca72ab6e580"
+}

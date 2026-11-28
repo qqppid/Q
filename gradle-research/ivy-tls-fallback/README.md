@@ -22,7 +22,10 @@ for plugin markers, where the later repository's code runs during `Plugin.apply`
 
 | Path | What it is |
 | --- | --- |
-| `REPORT.md` | Full technical write-up (mechanism, code refs, threat model, fix, CVSS, novelty) |
+| `SUBMISSION.md` | **Submission-ready** write-up for Gradle's GHSA private form (start here) |
+| `REPORT.md` | Original full technical write-up (mechanism, code refs, threat model, fix, CVSS, novelty) |
+| `FINDINGS-ADDITIONAL.md` | Source analysis: classifier root cause, `<extends>` second trigger, the exception-type boundary, negative results |
+| `VERIFICATION.md` | Independent direct reproduction (Gradle 9.9.2 / JDK 21) incl. the connection-refused control |
 | `poc/` | Self-contained local reproduction (loopback HTTPS only, synthetic fixtures) |
 | `poc/README.md` | How to run the PoC |
 | `poc/evidence/` | Captured summaries + `--debug` logs from a prior local run |

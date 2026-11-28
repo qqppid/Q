@@ -1,0 +1,20 @@
+{
+  "exit": 1,
+  "first_requests": [
+    [
+      "GET",
+      "/ivy/group/thing/1.0/ivy-1.0.xml"
+    ]
+  ],
+  "second_requests": [],
+  "include_mode": "refused",
+  "trust_include": false,
+  "server_cert_swapped": false,
+  "client_truststore_fixed": false,
+  "outer_bad_cert": false,
+  "include_requests": [],
+  "include_url": "http://127.0.0.1:44425/configs.xml",
+  "descriptor_sha256": "77cb6365f189471bf26e9b62650027769ab8da49ac26e8590ab34842f9e7ac0d",
+  "resolved_jar_markers": [],
+  "project": "<WORKDIR>/ivy-include-refused-untrusted-project"
+}
