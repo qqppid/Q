@@ -1,0 +1,31 @@
+{
+  "exit": 0,
+  "first_requests": [
+    [
+      "GET",
+      "/ivy/group/thing/1.0/ivy-1.0.xml"
+    ]
+  ],
+  "second_requests": [
+    [
+      "GET",
+      "/maven/group/thing/1.0/thing-1.0.pom"
+    ],
+    [
+      "GET",
+      "/maven/group/thing/1.0/thing-1.0.jar"
+    ]
+  ],
+  "include_mode": "tls",
+  "trust_include": false,
+  "server_cert_swapped": true,
+  "client_truststore_fixed": true,
+  "outer_bad_cert": false,
+  "include_requests": [],
+  "include_url": "https://127.0.0.1:61575/configs.xml",
+  "descriptor_sha256": "dff80f90f29fb5a5af2a9fc274348d147ae6138512f28064fedb331e37a4522e",
+  "resolved_jar_markers": [
+    "untrusted-secondary-repository"
+  ],
+  "project": "<REDACTED>/CANDIDATE-04-Ivy-TLS-PoC/ivy-include-tls-untrusted-project"
+}
