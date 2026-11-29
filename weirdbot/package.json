@@ -1,0 +1,10 @@
+{
+  "name": "weirdbot",
+  "version": "1.0.0",
+  "description": "Welcome/goodbye, forum role picker and Weirdhost renewal alarm for the insomnia Discord server",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": { "start": "node index.js", "test": "node test.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "discord.js": "^14.16.3" }
+}

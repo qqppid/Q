@@ -1,0 +1,200 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const {
+  Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder,
+  SlashCommandBuilder, PermissionFlagsBits, MessageFlags,
+} = require('discord.js');
+const lib = require('./lib');
+
+try { process.loadEnvFile(path.join(__dirname, '.env')); } catch { /* env comes from the host panel */ }
+
+const env = (k, d = '') => (process.env[k] ?? d).trim();
+const TOKEN = env('DISCORD_TOKEN');
+const GUILD_ID = env('GUILD_ID');
+const OWNER_ID = env('OWNER_ID');
+const WELCOME_CHANNEL_ID = env('WELCOME_CHANNEL_ID');
+const MEMBER_ROLE_ID = env('MEMBER_ROLE_ID');
+const FORUMS = lib.parseForumIds(env('FORUM_IDS'));
+
+if (!TOKEN || !GUILD_ID) { console.error('Missing DISCORD_TOKEN or GUILD_ID'); process.exit(1); }
+
+// ---------- persistent state (roles + alarm) ----------
+const DATA_DIR = path.join(__dirname, 'data');
+const STATE_FILE = path.join(DATA_DIR, 'state.json');
+let state = { roles: {}, alarm: null };
+try { state = { ...state, ...JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) }; } catch { /* first run */ }
+function save() {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
+}
+
+const TOPICS = [
+  { key: 'crypto', label: 'Crypto', emoji: '🔐' },
+  { key: 'forensic', label: 'Forensic', emoji: '🔎' },
+  { key: 'misc', label: 'Misc', emoji: '🧩' },
+  { key: 'osint', label: 'OSINT', emoji: '🌍' },
+  { key: 'pwnable', label: 'Pwnable', emoji: '💥' },
+  { key: 'reversing', label: 'Reversing', emoji: '⚙️' },
+  { key: 'web', label: 'Web', emoji: '🕸️' },
+].filter((t) => FORUMS[t.key]);
+
+const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers] });
+
+// ---------- slash commands (all English) ----------
+const commands = [
+  new SlashCommandBuilder().setName('rolepanel')
+    .setDescription('Post the topic role picker (creates roles and unlocks replies in the forums)')
+    .setDefaultMemberPermissions(PermissionFlagsBits.ManageRoles),
+  new SlashCommandBuilder().setName('alarm')
+    .setDescription('Weirdhost renewal reminder (every 7 days)')
+    .addSubcommand((s) => s.setName('set').setDescription('Set the reminder time')
+      .addStringOption((o) => o.setName('time').setDescription('24h time, e.g. 21:30').setRequired(true))
+      .addIntegerOption((o) => o.setName('utc_offset').setDescription('UTC offset in hours (default 9 = KST)').setMinValue(-12).setMaxValue(14)))
+    .addSubcommand((s) => s.setName('status').setDescription('Show the next reminder'))
+    .addSubcommand((s) => s.setName('done').setDescription('I renewed the server - restart the 7 day cycle'))
+    .addSubcommand((s) => s.setName('off').setDescription('Turn the reminder off')),
+].map((c) => c.toJSON());
+
+const isOwner = (i) => (OWNER_ID ? i.user.id === OWNER_ID : i.memberPermissions?.has(PermissionFlagsBits.ManageGuild));
+const ephemeral = { flags: MessageFlags.Ephemeral };
+const ts = (ms) => `<t:${Math.floor(ms / 1000)}:F> (<t:${Math.floor(ms / 1000)}:R>)`;
+
+// ---------- ready ----------
+client.once('ready', async () => {
+  console.log(`[ready] ${client.user.tag}`);
+  const guild = await client.guilds.fetch(GUILD_ID);
+  await guild.commands.set(commands);
+  setInterval(tickAlarm, 30_000);
+  tickAlarm();
+});
+
+// ---------- 1) welcome / goodbye ----------
+async function post(embed) {
+  if (!WELCOME_CHANNEL_ID) return;
+  const ch = await client.channels.fetch(WELCOME_CHANNEL_ID).catch(() => null);
+  if (ch?.isTextBased()) await ch.send({ embeds: [embed], allowedMentions: { parse: [] } }).catch((e) => console.error('[post]', e.message));
+}
+
+client.on('guildMemberAdd', async (member) => {
+  if (member.user.bot || member.guild.id !== GUILD_ID) return;
+  if (MEMBER_ROLE_ID) await member.roles.add(MEMBER_ROLE_ID, 'Auto member role').catch((e) => console.error('[member role]', e.message));
+  await post(new EmbedBuilder().setColor(0x2ecc71).setTitle('Welcome')
+    .setDescription(`Welcome <@${member.id}>!\nID: \`${member.id}\``)
+    .setThumbnail(member.user.displayAvatarURL({ size: 256 })).setTimestamp());
+});
+
+client.on('guildMemberRemove', async (member) => {
+  if (member.user?.bot || member.guild.id !== GUILD_ID) return;
+  await post(new EmbedBuilder().setColor(0xe74c3c).setTitle('Goodbye')
+    .setDescription(`Goodbye **${member.user.username}**\nID: \`${member.id}\``)
+    .setThumbnail(member.user.displayAvatarURL({ size: 256 })).setTimestamp());
+});
+
+// ---------- 2) topic role picker ----------
+// Each topic gets a role. The role may read and REPLY in its forum, but cannot create posts.
+async function setupRoles(guild) {
+  for (const t of TOPICS) {
+    let role = state.roles[t.key] && guild.roles.cache.get(state.roles[t.key]);
+    if (!role) role = guild.roles.cache.find((r) => r.name === lib.bold(t.label));
+    if (!role) role = await guild.roles.create({ name: lib.bold(t.label), mentionable: false, reason: 'Topic role' });
+    state.roles[t.key] = role.id;
+    const forum = await guild.channels.fetch(FORUMS[t.key]);
+    await forum.permissionOverwrites.edit(role, {
+      ViewChannel: true, ReadMessageHistory: true, SendMessagesInThreads: true, AddReactions: true,
+    }, { reason: 'Topic role may reply in its forum' });
+  }
+  save();
+}
+
+function panel() {
+  const embed = new EmbedBuilder().setColor(0x5865f2).setTitle('Pick your topics')
+    .setDescription('Choose the topics you are interested in.\nEach topic role lets you **reply to posts** in its forum.\nYou can change your choice any time.');
+  const menu = new StringSelectMenuBuilder().setCustomId('topic_roles').setPlaceholder('Select topics')
+    .setMinValues(0).setMaxValues(TOPICS.length)
+    .addOptions(TOPICS.map((t) => ({ label: t.label, value: t.key, emoji: t.emoji })));
+  return { embeds: [embed], components: [new ActionRowBuilder().addComponents(menu)] };
+}
+
+// ---------- 3) alarm ----------
+async function sendReminder() {
+  const a = state.alarm;
+  const embed = new EmbedBuilder().setColor(0xf1c40f).setTitle('⏰ Weirdhost renewal reminder')
+    .setDescription('Your Weirdhost server must be **renewed every 7 days**.\nPlease extend it now so the bot does not go offline.\n\nAfter renewing, run `/alarm done`.');
+  const ch = await client.channels.fetch(a.channelId).catch(() => null);
+  const payload = { content: `<@${a.userId}>`, embeds: [embed], allowedMentions: { users: [a.userId] } };
+  if (ch?.isTextBased()) { await ch.send(payload).catch((e) => console.error('[alarm]', e.message)); return; }
+  const user = await client.users.fetch(a.userId).catch(() => null);
+  await user?.send({ embeds: [embed] }).catch(() => {});
+}
+
+async function tickAlarm() {
+  const a = state.alarm;
+  if (!a || Date.now() < a.nextAt) return;
+  await sendReminder();
+  a.nextAt = lib.advanceWeekly(a.nextAt + lib.DAY_MS * 7); // next week's slot
+  save();
+}
+
+// ---------- interactions ----------
+client.on('interactionCreate', async (i) => {
+  try {
+    if (i.isChatInputCommand()) {
+      if (i.commandName === 'rolepanel') {
+        if (!isOwner(i) && !i.memberPermissions?.has(PermissionFlagsBits.ManageRoles)) return i.reply({ content: 'You are not allowed to use this command.', ...ephemeral });
+        if (!TOPICS.length) return i.reply({ content: 'No forums are configured (FORUM_IDS).', ...ephemeral });
+        await i.deferReply(ephemeral);
+        await setupRoles(i.guild);
+        await i.channel.send(panel());
+        return i.editReply('Role picker posted. Topic roles are ready.');
+      }
+      if (i.commandName === 'alarm') {
+        if (!isOwner(i)) return i.reply({ content: 'Only the server owner can use this command.', ...ephemeral });
+        const sub = i.options.getSubcommand();
+        if (sub === 'set') {
+          const t = lib.parseTime(i.options.getString('time', true));
+          if (!t) return i.reply({ content: 'Invalid time. Use 24h format, e.g. `21:30`.', ...ephemeral });
+          const offset = i.options.getInteger('utc_offset') ?? 9;
+          state.alarm = { channelId: i.channelId, userId: i.user.id, hour: t.hour, minute: t.minute, offset,
+            nextAt: lib.firstReminder(t.hour, t.minute, offset) };
+          save();
+          return i.reply({ content: `Alarm set for **${String(t.hour).padStart(2, '0')}:${String(t.minute).padStart(2, '0')}** (UTC${offset >= 0 ? '+' : ''}${offset}). First reminder: ${ts(state.alarm.nextAt)}, then every 7 days.`, ...ephemeral });
+        }
+        if (sub === 'status') {
+          return i.reply({ content: state.alarm ? `Next reminder: ${ts(state.alarm.nextAt)} (every 7 days).` : 'No alarm is set. Use `/alarm set`.', ...ephemeral });
+        }
+        if (sub === 'done') {
+          if (!state.alarm) return i.reply({ content: 'No alarm is set. Use `/alarm set`.', ...ephemeral });
+          const a = state.alarm;
+          a.nextAt = lib.firstReminder(a.hour, a.minute, a.offset);
+          save();
+          return i.reply({ content: `Great! Next reminder: ${ts(a.nextAt)}.`, ...ephemeral });
+        }
+        if (sub === 'off') { state.alarm = null; save(); return i.reply({ content: 'Alarm turned off.', ...ephemeral }); }
+      }
+    }
+    if (i.isStringSelectMenu() && i.customId === 'topic_roles') {
+      const picked = new Set(i.values);
+      const member = await i.guild.members.fetch(i.user.id);
+      const added = [], removed = [];
+      for (const t of TOPICS) {
+        const id = state.roles[t.key];
+        if (!id) continue;
+        const has = member.roles.cache.has(id);
+        if (picked.has(t.key) && !has) { await member.roles.add(id); added.push(t.label); }
+        if (!picked.has(t.key) && has) { await member.roles.remove(id); removed.push(t.label); }
+      }
+      const parts = [];
+      if (added.length) parts.push(`Added: ${added.join(', ')}`);
+      if (removed.length) parts.push(`Removed: ${removed.join(', ')}`);
+      return i.reply({ content: parts.join('\n') || 'No changes.', ...ephemeral });
+    }
+  } catch (e) {
+    console.error('[interaction]', e);
+    const msg = { content: 'Something went wrong. Please try again later.', ...ephemeral };
+    if (i.deferred || i.replied) i.followUp(msg).catch(() => {}); else i.reply(msg).catch(() => {});
+  }
+});
+
+process.on('unhandledRejection', (e) => console.error('[unhandled]', e));
+client.login(TOKEN);
