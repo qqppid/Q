@@ -197,4 +197,12 @@ client.on('interactionCreate', async (i) => {
 });
 
 process.on('unhandledRejection', (e) => console.error('[unhandled]', e));
-client.login(TOKEN);
+client.on('error', (e) => console.error('[client error]', e.message));
+client.on('warn', (m) => console.warn('[warn]', m));
+client.on('shardError', (e) => console.error('[shard error]', e.message));
+client.on('shardDisconnect', (ev, id) => console.warn(`[shard ${id}] disconnected, code ${ev.code}`));
+console.log('[boot] logging in...');
+setTimeout(() => {
+  if (!client.isReady()) console.log('[boot] not ready after 30s - check DISCORD_TOKEN, Server Members Intent and the host network');
+}, 30_000);
+client.login(TOKEN).catch((e) => { console.error('[login failed]', e.message); process.exit(1); });
