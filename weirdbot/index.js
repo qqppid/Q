@@ -14,6 +14,8 @@ const TOKEN = env('DISCORD_TOKEN');
 const GUILD_ID = env('GUILD_ID');
 const OWNER_ID = env('OWNER_ID');
 const WELCOME_CHANNEL_ID = env('WELCOME_CHANNEL_ID');
+const JOIN_CHANNEL_ID = env('JOIN_CHANNEL_ID') || WELCOME_CHANNEL_ID;
+const LEAVE_CHANNEL_ID = env('LEAVE_CHANNEL_ID') || WELCOME_CHANNEL_ID;
 const MEMBER_ROLE_ID = env('MEMBER_ROLE_ID');
 const FORUMS = lib.parseForumIds(env('FORUM_IDS'));
 
@@ -84,23 +86,23 @@ client.once('ready', async () => {
 });
 
 // ---------- 1) welcome / goodbye ----------
-async function post(embed) {
-  if (!WELCOME_CHANNEL_ID) return;
-  const ch = await client.channels.fetch(WELCOME_CHANNEL_ID).catch(() => null);
+async function post(channelId, embed) {
+  if (!channelId) return;
+  const ch = await client.channels.fetch(channelId).catch(() => null);
   if (ch?.isTextBased()) await ch.send({ embeds: [embed], allowedMentions: { parse: [] } }).catch((e) => console.error('[post]', e.message));
 }
 
 client.on('guildMemberAdd', async (member) => {
   if (member.user.bot || member.guild.id !== GUILD_ID) return;
   if (MEMBER_ROLE_ID) await member.roles.add(MEMBER_ROLE_ID, 'Auto member role').catch((e) => console.error('[member role]', e.message));
-  await post(new EmbedBuilder().setColor(0x2ecc71).setTitle('Welcome')
+  await post(JOIN_CHANNEL_ID, new EmbedBuilder().setColor(0x2ecc71).setTitle('Welcome')
     .setDescription(`Welcome <@${member.id}>!\nID: \`${member.id}\``)
     .setThumbnail(member.user.displayAvatarURL({ size: 256 })).setTimestamp());
 });
 
 client.on('guildMemberRemove', async (member) => {
   if (member.user?.bot || member.guild.id !== GUILD_ID) return;
-  await post(new EmbedBuilder().setColor(0xe74c3c).setTitle('Goodbye')
+  await post(LEAVE_CHANNEL_ID, new EmbedBuilder().setColor(0xe74c3c).setTitle('Goodbye')
     .setDescription(`Goodbye **${member.user.username}**\nID: \`${member.id}\``)
     .setThumbnail(member.user.displayAvatarURL({ size: 256 })).setTimestamp());
 });
