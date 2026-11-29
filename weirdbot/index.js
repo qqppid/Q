@@ -54,6 +54,20 @@ const commands = [
     .addSubcommand((s) => s.setName('status').setDescription('Show the next reminder'))
     .addSubcommand((s) => s.setName('done').setDescription('I renewed the server - restart the 7 day cycle'))
     .addSubcommand((s) => s.setName('off').setDescription('Turn the reminder off')),
+  new SlashCommandBuilder().setName('cve').setDescription('Look up a CVE (NVD)')
+    .addStringOption((o) => o.setName('id').setDescription('e.g. CVE-2024-3094').setRequired(true)),
+  new SlashCommandBuilder().setName('ctf').setDescription('Upcoming CTF events (CTFtime)'),
+  new SlashCommandBuilder().setName('hash').setDescription('Hash a text')
+    .addStringOption((o) => o.setName('algorithm').setDescription('Algorithm').setRequired(true)
+      .addChoices({ name: 'MD5', value: 'md5' }, { name: 'SHA-1', value: 'sha1' }, { name: 'SHA-256', value: 'sha256' }, { name: 'SHA-512', value: 'sha512' }))
+    .addStringOption((o) => o.setName('text').setDescription('Text to hash').setRequired(true).setMaxLength(1000)),
+  new SlashCommandBuilder().setName('encode').setDescription('Encode or decode text')
+    .addStringOption((o) => o.setName('type').setDescription('Type').setRequired(true)
+      .addChoices({ name: 'Base64', value: 'base64' }, { name: 'Hex', value: 'hex' }, { name: 'URL', value: 'url' }, { name: 'ROT13', value: 'rot13' }))
+    .addStringOption((o) => o.setName('mode').setDescription('Mode').setRequired(true)
+      .addChoices({ name: 'Encode', value: 'encode' }, { name: 'Decode', value: 'decode' }))
+    .addStringOption((o) => o.setName('text').setDescription('Text').setRequired(true).setMaxLength(1000)),
+  new SlashCommandBuilder().setName('ping').setDescription('Check that the bot is alive'),
 ].map((c) => c.toJSON());
 
 const isOwner = (i) => (OWNER_ID ? i.user.id === OWNER_ID : i.memberPermissions?.has(PermissionFlagsBits.ManageGuild));
@@ -136,10 +150,83 @@ async function tickAlarm() {
   save();
 }
 
+
+// ---------- utility commands (cve / ctf / hash / encode / ping) ----------
+const cooldown = new Map();
+const trunc = (s, n) => (String(s).length > n ? `${String(s).slice(0, n - 1)}…` : String(s));
+const SEV_COLOR = { CRITICAL: 0xe74c3c, HIGH: 0xe67e22, MEDIUM: 0xf1c40f, LOW: 0x2ecc71 };
+
+async function getJson(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': 'weirdbot/1.0 (discord bot)' }, signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+async function handleUtility(i) {
+  const name = i.commandName;
+  if (!['cve', 'ctf', 'hash', 'encode', 'ping'].includes(name)) return false;
+  const last = cooldown.get(i.user.id) || 0;
+  if (Date.now() - last < 3000) { await i.reply({ content: 'Slow down a little (3 second cooldown).', ...ephemeral }); return true; }
+  cooldown.set(i.user.id, Date.now());
+
+  if (name === 'ping') { await i.reply({ content: `Pong! ${Math.round(client.ws.ping)}ms`, ...ephemeral }); return true; }
+
+  if (name === 'hash') {
+    const out = require('crypto').createHash(i.options.getString('algorithm', true)).update(i.options.getString('text', true)).digest('hex');
+    await i.reply({ content: `\`${out}\``, ...ephemeral });
+    return true;
+  }
+
+  if (name === 'encode') {
+    try {
+      const out = lib.transform(i.options.getString('mode', true), i.options.getString('type', true), i.options.getString('text', true));
+      await i.reply({ content: '```\n' + trunc(out.replace(/```/g, "'''"), 1800) + '\n```', ...ephemeral });
+    } catch (e) { await i.reply({ content: e.message || 'Could not convert that text.', ...ephemeral }); }
+    return true;
+  }
+
+  await i.deferReply();
+  try {
+    if (name === 'cve') {
+      const id = i.options.getString('id', true).trim().toUpperCase();
+      if (!lib.isCveId(id)) { await i.editReply('Invalid CVE id. Example: `CVE-2024-3094`.'); return true; }
+      const c = lib.parseNvd(await getJson(`https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${encodeURIComponent(id)}`));
+      if (!c) { await i.editReply(`No NVD record found for **${id}**.`); return true; }
+      const sev = (c.severity || '').toUpperCase();
+      const embed = new EmbedBuilder().setColor(SEV_COLOR[sev] ?? 0x95a5a6).setTitle(c.id).setURL(`https://nvd.nist.gov/vuln/detail/${c.id}`)
+        .setDescription(trunc(c.description || 'No description.', 900))
+        .addFields(
+          { name: 'CVSS', value: c.score != null ? `${c.score} (${sev || 'n/a'})` : 'n/a', inline: true },
+          { name: 'Status', value: c.status || 'n/a', inline: true },
+          { name: 'CWE', value: c.cwe || 'n/a', inline: true },
+          { name: 'Published', value: c.published ? c.published.slice(0, 10) : 'n/a', inline: true },
+          { name: 'Modified', value: c.modified ? c.modified.slice(0, 10) : 'n/a', inline: true },
+          ...(c.vector ? [{ name: 'Vector', value: `\`${trunc(c.vector, 120)}\`` }] : []),
+        ).setFooter({ text: 'Source: NVD · verify with the vendor advisory' });
+      await i.editReply({ embeds: [embed] });
+      return true;
+    }
+    const now = Math.floor(Date.now() / 1000);
+    const ev = await getJson(`https://ctftime.org/api/v1/events/?limit=6&start=${now}&finish=${now + 60 * 24 * 3600}`);
+    if (!Array.isArray(ev) || !ev.length) { await i.editReply('No upcoming CTF events found.'); return true; }
+    const embed = new EmbedBuilder().setColor(0x2e6e).setTitle('Upcoming CTFs').setFooter({ text: 'Source: CTFtime' })
+      .setDescription(ev.slice(0, 6).map((e) => {
+        const s = Math.floor(new Date(e.start).getTime() / 1000);
+        return `**[${trunc(e.title, 60)}](${e.ctftime_url})**\n${e.format || 'n/a'} · weight ${e.weight ?? 'n/a'} · <t:${s}:f> (<t:${s}:R>)`;
+      }).join('\n\n'));
+    await i.editReply({ embeds: [embed] });
+  } catch (e) {
+    console.error('[utility]', e.message);
+    await i.editReply('The lookup failed. Please try again later.').catch(() => {});
+  }
+  return true;
+}
+
 // ---------- interactions ----------
 client.on('interactionCreate', async (i) => {
   try {
     if (i.isChatInputCommand()) {
+      if (await handleUtility(i)) return;
       if (i.commandName === 'rolepanel') {
         if (!isOwner(i) && !i.memberPermissions?.has(PermissionFlagsBits.ManageRoles)) return i.reply({ content: 'You are not allowed to use this command.', ...ephemeral });
         if (!TOPICS.length) return i.reply({ content: 'No forums are configured (FORUM_IDS).', ...ephemeral });

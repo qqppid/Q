@@ -15,4 +15,18 @@ assert.ok(d > 6 && d <= 7, `first reminder in ${d} days`);
 assert.ok(lib.advanceWeekly(now - 10 * lib.DAY_MS, now) > now);
 assert.strictEqual(lib.bold('Crypto'), '𝗖𝗥𝗬𝗣𝗧𝗢');
 assert.deepStrictEqual(lib.parseForumIds('crypto:1575839698390089819, bad:x'), { crypto: '1575839698390089819' });
+assert.ok(lib.isCveId('cve-2024-3094') && !lib.isCveId('CVE-24-1'));
+assert.strictEqual(lib.rot13('Hello'), 'Uryyb');
+assert.strictEqual(lib.transform('encode', 'base64', 'hi'), 'aGk=');
+assert.strictEqual(lib.transform('decode', 'base64', 'aGk='), 'hi');
+assert.strictEqual(lib.transform('encode', 'hex', 'hi'), '6869');
+assert.strictEqual(lib.transform('decode', 'hex', '68 69'), 'hi');
+assert.throws(() => lib.transform('decode', 'hex', 'zz'));
+assert.strictEqual(lib.transform('encode', 'url', 'a b'), 'a%20b');
+const nvd = { vulnerabilities: [{ cve: { id: 'CVE-2024-3094', published: '2024-03-29T17:15:21.150', lastModified: '2025-01-01T00:00:00', vulnStatus: 'Analyzed',
+  descriptions: [{ lang: 'en', value: 'xz issue' }], weaknesses: [{ description: [{ value: 'CWE-506' }] }],
+  metrics: { cvssMetricV31: [{ cvssData: { baseScore: 10, baseSeverity: 'CRITICAL', vectorString: 'CVSS:3.1/AV:N' } }] } } }] };
+const p = lib.parseNvd(nvd);
+assert.deepStrictEqual([p.id, p.score, p.severity, p.cwe], ['CVE-2024-3094', 10, 'CRITICAL', 'CWE-506']);
+assert.strictEqual(lib.parseNvd({ vulnerabilities: [] }), null);
 console.log('all tests passed');

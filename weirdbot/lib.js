@@ -43,4 +43,52 @@ function parseForumIds(text) {
   return out;
 }
 
-module.exports = { DAY_MS, parseTime, nextOccurrenceUtc, firstReminder, advanceWeekly, bold, parseForumIds };
+function isCveId(s) { return /^CVE-\d{4}-\d{4,}$/i.test(String(s).trim()); }
+
+// Pick the best CVSS block (v4.0 > v3.1 > v3.0 > v2) from an NVD 2.0 API response.
+function parseNvd(json) {
+  const v = json?.vulnerabilities?.[0]?.cve;
+  if (!v) return null;
+  const m = v.metrics || {};
+  const pick = m.cvssMetricV40?.[0] ?? m.cvssMetricV31?.[0] ?? m.cvssMetricV30?.[0] ?? m.cvssMetricV2?.[0];
+  const data = pick?.cvssData;
+  return {
+    id: v.id,
+    published: v.published || null,
+    modified: v.lastModified || null,
+    status: v.vulnStatus || null,
+    description: (v.descriptions || []).find((d) => d.lang === 'en')?.value || '',
+    score: data?.baseScore ?? null,
+    severity: data?.baseSeverity || pick?.baseSeverity || null,
+    vector: data?.vectorString || null,
+    cwe: v.weaknesses?.[0]?.description?.[0]?.value || null,
+  };
+}
+
+function rot13(s) {
+  return String(s).replace(/[a-z]/gi, (c) => {
+    const b = c <= 'Z' ? 65 : 97;
+    return String.fromCharCode(((c.charCodeAt(0) - b + 13) % 26) + b);
+  });
+}
+
+// kind: base64 | hex | url | rot13, mode: encode | decode. Throws on invalid input.
+function transform(mode, kind, text) {
+  const t = String(text);
+  if (kind === 'rot13') return rot13(t);
+  if (kind === 'base64') {
+    if (mode === 'encode') return Buffer.from(t, 'utf8').toString('base64');
+    if (!/^[A-Za-z0-9+/_-]*={0,2}$/.test(t.trim())) throw new Error('Invalid base64 input.');
+    return Buffer.from(t.trim(), 'base64').toString('utf8');
+  }
+  if (kind === 'hex') {
+    if (mode === 'encode') return Buffer.from(t, 'utf8').toString('hex');
+    const h = t.replace(/\s+/g, '');
+    if (!/^([0-9a-fA-F]{2})*$/.test(h)) throw new Error('Invalid hex input.');
+    return Buffer.from(h, 'hex').toString('utf8');
+  }
+  if (kind === 'url') return mode === 'encode' ? encodeURIComponent(t) : decodeURIComponent(t);
+  throw new Error('Unknown type.');
+}
+
+module.exports = { isCveId, parseNvd, rot13, transform, DAY_MS, parseTime, nextOccurrenceUtc, firstReminder, advanceWeekly, bold, parseForumIds };
