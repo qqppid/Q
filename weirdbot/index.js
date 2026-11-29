@@ -201,6 +201,18 @@ client.on('error', (e) => console.error('[client error]', e.message));
 client.on('warn', (m) => console.warn('[warn]', m));
 client.on('shardError', (e) => console.error('[shard error]', e.message));
 client.on('shardDisconnect', (ev, id) => console.warn(`[shard ${id}] disconnected, code ${ev.code}`));
+if (env('DEBUG_LOG') === '1') client.on('debug', (m) => console.log('[debug]', String(m).split(TOKEN).join('***')));
+(async () => {
+  const headers = { Authorization: `Bot ${TOKEN}` };
+  try {
+    const r = await fetch('https://discord.com/api/v10/users/@me', { headers });
+    const j = await r.json().catch(() => ({}));
+    console.log('[precheck] REST', r.status, r.status === 200 ? `bot=${j.username}` : '(token invalid or blocked)');
+    const g = await fetch('https://discord.com/api/v10/gateway/bot', { headers });
+    const gj = await g.json().catch(() => ({}));
+    console.log('[precheck] gateway', g.status, gj.url || gj.message || '');
+  } catch (e) { console.error('[precheck] cannot reach Discord REST:', e.message); }
+})();
 console.log('[boot] logging in...');
 setTimeout(() => {
   if (!client.isReady()) console.log('[boot] not ready after 30s - check DISCORD_TOKEN, Server Members Intent and the host network');
