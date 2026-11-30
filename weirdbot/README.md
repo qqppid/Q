@@ -25,3 +25,12 @@ State (topic role ids and the alarm) lives in `data/state.json`. Keep that folde
 
 ## Test
 `npm test` checks the time helpers.
+
+## Anti-nuke (optional)
+Set `ANTINUKE_ENABLED=1` and it watches for mass channel deletion, mass role deletion, mass bans and webhook creation.
+If one user does `ANTINUKE_LIMIT` of these inside `ANTINUKE_WINDOW_SEC` seconds, the bot bans (or kicks, or only logs) that user and posts a report.
+- The owner, the guild owner, the bot itself and `ANTINUKE_WHITELIST_IDS` are never touched.
+- The bot can only act on people whose top role is below its own role. Anything else is reported for staff.
+- Needs the **Server Members** and **Moderation** intents (Moderation is `GuildModeration`, no portal toggle).
+- The bot role needs **Ban Members** and **View Audit Log**.
+

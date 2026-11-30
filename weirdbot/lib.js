@@ -92,3 +92,26 @@ function transform(mode, kind, text) {
 }
 
 module.exports = { isCveId, parseNvd, rot13, transform, DAY_MS, parseTime, nextOccurrenceUtc, firstReminder, advanceWeekly, bold, parseForumIds };
+
+// Sliding-window counter: hit(key, now) returns how many hits happened in the last windowMs.
+class SlidingCounter {
+  constructor(windowMs) { this.windowMs = windowMs; this.map = new Map(); }
+  hit(key, now = Date.now()) {
+    const arr = (this.map.get(key) || []).filter((t) => now - t < this.windowMs);
+    arr.push(now);
+    this.map.set(key, arr);
+    return arr.length;
+  }
+  prune(now = Date.now()) {
+    for (const [k, arr] of this.map) {
+      const kept = arr.filter((t) => now - t < this.windowMs);
+      if (kept.length) this.map.set(k, kept); else this.map.delete(k);
+    }
+  }
+}
+
+// Which audit-log action a destructive event corresponds to.
+const NUKE_ACTIONS = { channelDelete: 12, roleDelete: 32, ban: 22, webhookCreate: 50 };
+
+module.exports.SlidingCounter = SlidingCounter;
+module.exports.NUKE_ACTIONS = NUKE_ACTIONS;

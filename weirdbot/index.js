@@ -14,6 +14,7 @@ const TOKEN = env('DISCORD_TOKEN');
 const GUILD_ID = env('GUILD_ID');
 const OWNER_ID = env('OWNER_ID');
 const WELCOME_CHANNEL_ID = env('WELCOME_CHANNEL_ID');
+const LOG_CHANNEL_ID = env('LOG_CHANNEL_ID');
 const JOIN_CHANNEL_ID = env('JOIN_CHANNEL_ID') || WELCOME_CHANNEL_ID;
 const LEAVE_CHANNEL_ID = env('LEAVE_CHANNEL_ID') || WELCOME_CHANNEL_ID;
 const MEMBER_ROLE_ID = env('MEMBER_ROLE_ID');
@@ -41,7 +42,7 @@ const TOPICS = [
   { key: 'web', label: 'Web', emoji: '🕸️' },
 ].filter((t) => FORUMS[t.key]);
 
-const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers] });
+const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildModeration] });
 
 // ---------- slash commands (all English) ----------
 const commands = [
@@ -223,6 +224,62 @@ async function handleUtility(i) {
   }
   return true;
 }
+
+
+// ---------- 4) anti-nuke (mass channel/role deletion, mass bans, webhook spam) ----------
+const AN_ENABLED = env('ANTINUKE_ENABLED', '0') === '1';
+const AN_LIMIT = Math.max(2, Number(env('ANTINUKE_LIMIT', '3')));
+const AN_WINDOW_MS = Math.max(1, Number(env('ANTINUKE_WINDOW_SEC', '10'))) * 1000;
+const AN_ACTION = env('ANTINUKE_ACTION', 'ban'); // ban | kick | log
+const AN_WHITELIST = new Set([OWNER_ID, env('ANTINUKE_WHITELIST_IDS')].join(',').split(',').filter(Boolean));
+const anCounter = new lib.SlidingCounter(AN_WINDOW_MS);
+const handledNuke = new Set(); // audit entry ids already acted on
+
+async function antiNukeLog(guild, embed) {
+  const id = LOG_CHANNEL_ID || WELCOME_CHANNEL_ID;
+  const ch = id ? await client.channels.fetch(id).catch(() => null) : null;
+  if (ch?.isTextBased()) await ch.send({ embeds: [embed], allowedMentions: { parse: [] } }).catch(() => {});
+}
+
+async function antiNuke(guild, kind) {
+  if (!AN_ENABLED || guild.id !== GUILD_ID) return;
+  const actionType = lib.NUKE_ACTIONS[kind];
+  const logs = await guild.fetchAuditLogs({ type: actionType, limit: 1 }).catch(() => null);
+  const entry = logs?.entries.first();
+  if (!entry || handledNuke.has(entry.id) || Date.now() - entry.createdTimestamp > 15_000) return;
+  handledNuke.add(entry.id);
+  if (handledNuke.size > 5000) handledNuke.clear();
+
+  const executor = entry.executor;
+  if (!executor || executor.id === client.user.id || executor.id === guild.ownerId || AN_WHITELIST.has(executor.id)) return;
+
+  const count = anCounter.hit(`${executor.id}:${kind}`);
+  if (count < AN_LIMIT) return;
+
+  let result = 'Logged only.';
+  if (AN_ACTION !== 'log') {
+    const member = await guild.members.fetch(executor.id).catch(() => null);
+    if (member && member.bannable && AN_ACTION === 'ban') {
+      await guild.members.ban(member.id, { deleteMessageSeconds: 0, reason: `Anti-nuke: ${count} ${kind} in ${AN_WINDOW_MS / 1000}s` }).then(() => { result = 'Banned.'; }).catch((e) => { result = `Ban failed: ${e.message}`; });
+    } else if (member && member.kickable && AN_ACTION === 'kick') {
+      await member.kick(`Anti-nuke: ${count} ${kind} in ${AN_WINDOW_MS / 1000}s`).then(() => { result = 'Kicked.'; }).catch((e) => { result = `Kick failed: ${e.message}`; });
+    } else {
+      result = 'Not actionable (role is higher than the bot, or not in server). Staff must review.';
+    }
+  }
+  await antiNukeLog(guild, new EmbedBuilder().setColor(0xe74c3c).setTitle('Anti-nuke triggered')
+    .addFields(
+      { name: 'Executor', value: `${executor.tag ?? executor.username} (\`${executor.id}\`)`, inline: true },
+      { name: 'Event', value: kind, inline: true },
+      { name: 'Count', value: `${count} in ${AN_WINDOW_MS / 1000}s (limit ${AN_LIMIT})`, inline: true },
+      { name: 'Action', value: result }).setTimestamp());
+}
+
+client.on('channelDelete', (c) => { if (c.guild) antiNuke(c.guild, 'channelDelete').catch((e) => console.error('[antinuke]', e.message)); });
+client.on('roleDelete', (r) => antiNuke(r.guild, 'roleDelete').catch((e) => console.error('[antinuke]', e.message)));
+client.on('guildBanAdd', (b) => antiNuke(b.guild, 'ban').catch((e) => console.error('[antinuke]', e.message)));
+client.on('webhooksUpdate', (ch) => { if (ch.guild) antiNuke(ch.guild, 'webhookCreate').catch((e) => console.error('[antinuke]', e.message)); });
+setInterval(() => anCounter.prune(), 60_000).unref();
 
 // ---------- interactions ----------
 client.on('interactionCreate', async (i) => {

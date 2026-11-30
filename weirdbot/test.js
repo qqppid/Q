@@ -29,4 +29,10 @@ const nvd = { vulnerabilities: [{ cve: { id: 'CVE-2024-3094', published: '2024-0
 const p = lib.parseNvd(nvd);
 assert.deepStrictEqual([p.id, p.score, p.severity, p.cwe], ['CVE-2024-3094', 10, 'CRITICAL', 'CWE-506']);
 assert.strictEqual(lib.parseNvd({ vulnerabilities: [] }), null);
+const c = new lib.SlidingCounter(10_000);
+assert.strictEqual(c.hit('a', 0), 1); assert.strictEqual(c.hit('a', 5_000), 2); assert.strictEqual(c.hit('a', 9_000), 3);
+assert.strictEqual(c.hit('a', 16_000), 2); // first two fell out of the window
+assert.strictEqual(c.hit('b', 0), 1);
+c.prune(100_000); assert.strictEqual(c.map.size, 0);
+assert.strictEqual(lib.NUKE_ACTIONS.channelDelete, 12);
 console.log('all tests passed');
