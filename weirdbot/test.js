@@ -35,4 +35,6 @@ assert.strictEqual(c.hit('a', 16_000), 2); // first two fell out of the window
 assert.strictEqual(c.hit('b', 0), 1);
 c.prune(100_000); assert.strictEqual(c.map.size, 0);
 assert.strictEqual(lib.NUKE_ACTIONS.channelDelete, 12);
+assert.strictEqual(lib.ticketSlug('Hello World!!'), 'hello-world');
+assert.strictEqual(lib.ticketSlug('한글'), 'user');
 console.log('all tests passed');

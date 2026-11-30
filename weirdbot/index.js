@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const {
   Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder,
-  SlashCommandBuilder, PermissionFlagsBits, MessageFlags,
+  SlashCommandBuilder, PermissionFlagsBits, MessageFlags, ButtonBuilder, ButtonStyle, ChannelType,
 } = require('discord.js');
 const lib = require('./lib');
 
@@ -15,6 +15,8 @@ const GUILD_ID = env('GUILD_ID');
 const OWNER_ID = env('OWNER_ID');
 const WELCOME_CHANNEL_ID = env('WELCOME_CHANNEL_ID');
 const LOG_CHANNEL_ID = env('LOG_CHANNEL_ID');
+const TICKET_CATEGORY_ID = env('TICKET_CATEGORY_ID');
+const TICKET_STAFF_ROLE_ID = env('TICKET_STAFF_ROLE_ID');
 const JOIN_CHANNEL_ID = env('JOIN_CHANNEL_ID') || WELCOME_CHANNEL_ID;
 const LEAVE_CHANNEL_ID = env('LEAVE_CHANNEL_ID') || WELCOME_CHANNEL_ID;
 const MEMBER_ROLE_ID = env('MEMBER_ROLE_ID');
@@ -25,7 +27,7 @@ if (!TOKEN || !GUILD_ID) { console.error('Missing DISCORD_TOKEN or GUILD_ID'); p
 // ---------- persistent state (roles + alarm) ----------
 const DATA_DIR = path.join(__dirname, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'state.json');
-let state = { roles: {}, alarm: null };
+let state = { roles: {}, alarm: null, tickets: {} };
 try { state = { ...state, ...JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) }; } catch { /* first run */ }
 function save() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -71,6 +73,9 @@ const commands = [
       .addChoices({ name: 'Encode', value: 'encode' }, { name: 'Decode', value: 'decode' }))
     .addStringOption((o) => o.setName('text').setDescription('Text').setRequired(true).setMaxLength(1000)),
   new SlashCommandBuilder().setName('ping').setDescription('Check that the bot is alive'),
+  new SlashCommandBuilder().setName('ticket').setDescription('Ticket panel')
+    .addSubcommand((sc) => sc.setName('panel').setDescription('Post the ticket panel in this channel'))
+    .addSubcommand((sc) => sc.setName('close').setDescription('Close this ticket channel')),
 ].map((c) => c.toJSON());
 
 const isOwner = (i) => (OWNER_ID ? i.user.id === OWNER_ID : i.memberPermissions?.has(PermissionFlagsBits.ManageGuild));
@@ -281,11 +286,89 @@ client.on('guildBanAdd', (b) => antiNuke(b.guild, 'ban').catch((e) => console.er
 client.on('webhooksUpdate', (ch) => { if (ch.guild) antiNuke(ch.guild, 'webhookCreate').catch((e) => console.error('[antinuke]', e.message)); });
 setInterval(() => anCounter.prune(), 60_000).unref();
 
+// ---------- 5) tickets (private channel per request, English UI) ----------
+const TICKET_OPEN_ID = 'ticket_open';
+const TICKET_CLOSE_ID = 'ticket_close';
+
+function ticketPanel() {
+  const embed = new EmbedBuilder().setColor(0x5865f2).setTitle('Support tickets')
+    .setDescription('Need help or want to request work?\nPress the button below to open a private ticket. Only you and the staff can see it.')
+    .setFooter({ text: 'One open ticket per person' });
+  const btn = new ButtonBuilder().setCustomId(TICKET_OPEN_ID).setLabel('Open a ticket').setStyle(ButtonStyle.Primary).setEmoji('🎫');
+  return { embeds: [embed], components: [new ActionRowBuilder().addComponents(btn)] };
+}
+
+async function isStaff(member) {
+  if (!member) return false;
+  if (member.id === OWNER_ID || member.id === member.guild.ownerId) return true;
+  if (member.permissions.has(PermissionFlagsBits.ManageChannels)) return true;
+  return TICKET_STAFF_ROLE_ID ? member.roles.cache.has(TICKET_STAFF_ROLE_ID) : false;
+}
+
+async function openTicket(i) {
+  const guild = i.guild;
+  const existing = state.tickets[i.user.id];
+  if (existing) {
+    const still = await guild.channels.fetch(existing).catch(() => null);
+    if (still) return i.reply({ content: `You already have an open ticket: <#${existing}>`, ...ephemeral });
+    delete state.tickets[i.user.id]; save();
+  }
+  const me = guild.members.me;
+  const overwrites = [
+    { id: guild.roles.everyone.id, deny: [PermissionFlagsBits.ViewChannel] },
+    { id: i.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.AttachFiles] },
+    { id: me.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ReadMessageHistory] },
+  ];
+  if (TICKET_STAFF_ROLE_ID) overwrites.push({ id: TICKET_STAFF_ROLE_ID, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] });
+  const ch = await guild.channels.create({
+    name: `ticket-${lib.ticketSlug(i.user.username)}`,
+    type: ChannelType.GuildText,
+    parent: TICKET_CATEGORY_ID || null,
+    permissionOverwrites: overwrites,
+    topic: `Ticket for ${i.user.id}`,
+    reason: 'Support ticket',
+  });
+  state.tickets[i.user.id] = ch.id; save();
+  const embed = new EmbedBuilder().setColor(0x2ecc71).setTitle('Ticket opened')
+    .setDescription(`Hi <@${i.user.id}>, thanks for reaching out.\nPlease describe your request or question. Staff will reply as soon as possible.`)
+    .setFooter({ text: 'Press Close when finished' });
+  const close = new ButtonBuilder().setCustomId(TICKET_CLOSE_ID).setLabel('Close ticket').setStyle(ButtonStyle.Danger);
+  await ch.send({ content: `<@${i.user.id}>`, embeds: [embed], components: [new ActionRowBuilder().addComponents(close)], allowedMentions: { users: [i.user.id] } });
+  await i.reply({ content: `Your ticket is ready: <#${ch.id}>`, ...ephemeral });
+  if (LOG_CHANNEL_ID) {
+    const log = await client.channels.fetch(LOG_CHANNEL_ID).catch(() => null);
+    if (log?.isTextBased()) log.send({ embeds: [new EmbedBuilder().setColor(0x3498db).setTitle('Ticket opened').setDescription(`${i.user.tag} (\`${i.user.id}\`) → <#${ch.id}>`).setTimestamp()], allowedMentions: { parse: [] } }).catch(() => {});
+  }
+}
+
+async function closeTicket(i) {
+  const ownerId = Object.keys(state.tickets).find((uid) => state.tickets[uid] === i.channelId);
+  const staff = await isStaff(i.member);
+  if (!ownerId) return i.reply({ content: 'This is not an open ticket.', ...ephemeral });
+  if (!staff && i.user.id !== ownerId) return i.reply({ content: 'Only the ticket owner or staff can close this ticket.', ...ephemeral });
+  delete state.tickets[ownerId]; save();
+  await i.reply({ content: 'Closing this ticket in 5 seconds…' });
+  if (LOG_CHANNEL_ID) {
+    const log = await client.channels.fetch(LOG_CHANNEL_ID).catch(() => null);
+    if (log?.isTextBased()) log.send({ embeds: [new EmbedBuilder().setColor(0x95a5a6).setTitle('Ticket closed').setDescription(`#${i.channel.name} closed by ${i.user.tag}`).setTimestamp()], allowedMentions: { parse: [] } }).catch(() => {});
+  }
+  setTimeout(() => i.channel.delete('Ticket closed').catch(() => {}), 5000);
+}
+
 // ---------- interactions ----------
 client.on('interactionCreate', async (i) => {
   try {
     if (i.isChatInputCommand()) {
       if (await handleUtility(i)) return;
+      if (i.commandName === 'ticket') {
+        const sub = i.options.getSubcommand();
+        if (sub === 'panel') {
+          if (!(await isStaff(i.member))) return i.reply({ content: 'Only staff can post the ticket panel.', ...ephemeral });
+          await i.channel.send(ticketPanel());
+          return i.reply({ content: 'Ticket panel posted.', ...ephemeral });
+        }
+        if (sub === 'close') return closeTicket(i);
+      }
       if (i.commandName === 'rolepanel') {
         if (!isOwner(i) && !i.memberPermissions?.has(PermissionFlagsBits.ManageRoles)) return i.reply({ content: 'You are not allowed to use this command.', ...ephemeral });
         if (!TOPICS.length) return i.reply({ content: 'No forums are configured (FORUM_IDS).', ...ephemeral });
@@ -319,6 +402,8 @@ client.on('interactionCreate', async (i) => {
         if (sub === 'off') { state.alarm = null; save(); return i.reply({ content: 'Alarm turned off.', ...ephemeral }); }
       }
     }
+    if (i.isButton() && i.customId === TICKET_OPEN_ID) return openTicket(i);
+    if (i.isButton() && i.customId === TICKET_CLOSE_ID) return closeTicket(i);
     if (i.isStringSelectMenu() && i.customId === 'topic_roles') {
       const picked = new Set(i.values);
       const member = await i.guild.members.fetch(i.user.id);

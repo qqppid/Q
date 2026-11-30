@@ -34,3 +34,9 @@ If one user does `ANTINUKE_LIMIT` of these inside `ANTINUKE_WINDOW_SEC` seconds,
 - Needs the **Server Members** and **Moderation** intents (Moderation is `GuildModeration`, no portal toggle).
 - The bot role needs **Ban Members** and **View Audit Log**.
 
+## Tickets (optional)
+- Run `/ticket panel` in a channel (staff only) to post the panel with an **Open a ticket** button.
+- Each press creates a private channel for that user and the staff. One open ticket per person.
+- **Close ticket** deletes the channel after 5 seconds. The owner, staff, or the ticket owner can close it.
+- Needs the bot permissions **Manage Channels** and **View Channels**.
+

@@ -115,3 +115,11 @@ const NUKE_ACTIONS = { channelDelete: 12, roleDelete: 32, ban: 22, webhookCreate
 
 module.exports.SlidingCounter = SlidingCounter;
 module.exports.NUKE_ACTIONS = NUKE_ACTIONS;
+
+// Lowercase, ASCII-safe slug for ticket channel names.
+function ticketSlug(name) {
+  const s = String(name || 'user').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
+  return s || 'user';
+}
+
+module.exports.ticketSlug = ticketSlug;
