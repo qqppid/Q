@@ -1,5 +1,10 @@
 name: mn3-solve
 on:
+  push:
+    branches: [claude/great-ride-k6jtew]
+    paths:
+      - .github/workflows/mn3-solve.yml
+      - missingno3/**
   workflow_dispatch:
     inputs:
       host:
@@ -27,9 +32,9 @@ jobs:
 
       - name: Run MissingNo.3 solver
         env:
-          HOST: ${{ github.event.inputs.host }}
-          PORT: ${{ github.event.inputs.port }}
-          ATT: ${{ github.event.inputs.attempts }}
+          HOST: ${{ github.event.inputs.host || 'host3.dreamhack.games' }}
+          PORT: ${{ github.event.inputs.port || '10278' }}
+          ATT: ${{ github.event.inputs.attempts || '12' }}
         run: |
           cd missingno3
           docker run --rm --network host -v "$PWD":/work -w /work \
