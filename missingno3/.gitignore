@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.sage.py
+solve_output.log
+FLAG.txt

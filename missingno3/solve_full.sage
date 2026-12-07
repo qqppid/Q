@@ -40,11 +40,14 @@ def gmp_invert(P, S3f, tries=200):
         return int(seed1) - 2
     return None
 
-def solve_from_hex(hexs, time_budget=250.0, parallel=True, nproc=4):
+def solve_from_hex(hexs, time_budget=250.0, parallel=True, nproc=None):
+    import os
+    if nproc is None:
+        nproc = max(1, int(os.environ.get("SOLVE_NPROC", os.cpu_count() or 2)))
     t0 = time.time()
     A, even, odd = parse_hex(hexs)
-    pr("[full] parsed matrix %dx%d, coeffs=%d (%.1fs)"
-       % (A.nrows(), A.ncols(), len(even), time.time() - t0))
+    pr("[full] parsed matrix %dx%d, coeffs=%d nproc=%d (%.1fs)"
+       % (A.nrows(), A.ncols(), len(even), nproc, time.time() - t0))
     budget = time_budget - (time.time() - t0) - 40
     if parallel:
         P = recover_pyseed_parallel(p, even, odd, nproc=nproc, time_budget=budget)

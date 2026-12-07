@@ -137,9 +137,17 @@ def recover_pyseed_parallel(p, even_vals, odd_vals, nproc=4, time_budget=260.0,
     block = comp[0]                               # clean 2EC core (proven 0-bad)
     block = sorted(block)[:ncap]                  # earliest list-indices -> tight low-abs span
     pot = {x: dsu.pot[x] for x in block}
+    # Speed: if the core is dense enough, keep only low-abs nodes (forms stay sparse,
+    # full rank still reached). Sparse cores fall through to the full span.
+    minp = min(pot.values())
+    capped = [x for x in block if pot[x] - minp < 35000]
+    if len(capped) >= 1300:
+        block = capped
+        pot = {x: pot[x] for x in block}
     kmin = min(block)
     if verbose:
-        print("[core] block=%d kmin=%d (align %.1fs)" % (len(block), kmin, time.time()-t0))
+        print("[core] block=%d kmin=%d maxabs=%d (align %.1fs)"
+              % (len(block), kmin, max(pot.values()) - minp, time.time()-t0))
     cand = c_list if c_list is not None else c_candidates(kmin)[:max_cand]
     with mp.Pool(nproc) as pool:
         for i in range(0, len(cand), nproc):
