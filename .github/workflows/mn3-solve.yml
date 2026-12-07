@@ -36,7 +36,9 @@ jobs:
           PORT: ${{ github.event.inputs.port || '10278' }}
           ATT: ${{ github.event.inputs.attempts || '12' }}
         run: |
+          set -o pipefail
           cd missingno3
+          chmod -R 0777 .            # let the container's 'sage' user write preparse/FLAG files
           docker run --rm --network host -v "$PWD":/work -w /work \
             sagemath/sagemath:10.7 sage /work/solve_full.sage --remote \
             "$HOST" "$PORT" "$ATT" 2>&1 | tee solve_output.log
