@@ -1,0 +1,55 @@
+name: mn3-solve
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: challenge host
+        required: true
+        default: host3.dreamhack.games
+      port:
+        description: challenge port (external)
+        required: true
+        default: "10278"
+      attempts:
+        description: max reconnect attempts
+        required: true
+        default: "12"
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull Sage image
+        run: docker pull sagemath/sagemath:10.7
+
+      - name: Run MissingNo.3 solver
+        env:
+          HOST: ${{ github.event.inputs.host }}
+          PORT: ${{ github.event.inputs.port }}
+          ATT: ${{ github.event.inputs.attempts }}
+        run: |
+          cd missingno3
+          docker run --rm --network host -v "$PWD":/work -w /work \
+            sagemath/sagemath:10.7 sage /work/solve_full.sage --remote \
+            "$HOST" "$PORT" "$ATT" 2>&1 | tee solve_output.log
+
+      - name: Show flag
+        if: always()
+        run: |
+          cd missingno3
+          echo "================ FLAG ================"
+          cat FLAG.txt 2>/dev/null || echo "(no FLAG.txt written — inspect the solver log above)"
+          echo "====================================="
+
+      - name: Upload solver log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mn3-solve-output
+          path: |
+            missingno3/solve_output.log
+            missingno3/FLAG.txt
+          if-no-files-found: warn
