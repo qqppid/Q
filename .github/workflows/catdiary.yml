@@ -1,0 +1,60 @@
+name: catdiary-flag
+
+# Dreamhack "cat diary" (cat dirary) challenge.
+# The WebSocket server at host3.dreamhack.games:<port> encrypts each memo with
+# a fixed, per-instance random 8-byte repeating XOR key. This runner has open
+# outbound network (unlike the dev sandbox), connects over the WebSocket
+# protocol, pulls the three encrypted memos and recovers the DH{...} flag.
+#
+# Re-run via the Actions tab ("Run workflow") whenever a fresh Dreamhack
+# instance is launched, passing the new host/port.
+
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "Challenge host"
+        required: true
+        default: "host3.dreamhack.games"
+      port:
+        description: "Challenge port (external, maps to 12345)"
+        required: true
+        default: "20580"
+  push:
+    branches:
+      - claude/affectionate-dijkstra-c78t3v
+    paths:
+      - "catdiary_solve.py"
+      - ".github/workflows/catdiary.yml"
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run cat diary solver
+        env:
+          HOST: ${{ github.event.inputs.host || 'host3.dreamhack.games' }}
+          PORT: ${{ github.event.inputs.port || '20580' }}
+        run: |
+          echo "Target: $HOST:$PORT"
+          python3 catdiary_solve.py "$HOST" "$PORT" | tee solve_output.txt
+
+      - name: Publish flag to summary
+        if: always()
+        run: |
+          {
+            echo '## cat diary result'
+            echo '```'
+            cat solve_output.txt 2>/dev/null || echo "(no output)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catdiary-output
+          path: solve_output.txt
