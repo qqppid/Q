@@ -1,0 +1,28 @@
+name: pwn-night-archive
+on:
+  workflow_dispatch: {}
+  push:
+    branches:
+      - claude/blissful-babbage-ymfn6h
+    paths:
+      - pwn_night_archive.py
+      - .github/workflows/pwn-night-archive.yml
+
+jobs:
+  pwn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install pwntools
+        run: pip install --quiet pwntools
+
+      - name: Run exploit
+        run: |
+          python3 pwn_night_archive.py 2>&1 | tee out.log
+          echo "=============================="
+          grep -a 'FLAG_FOUND' out.log || echo "no flag captured"
