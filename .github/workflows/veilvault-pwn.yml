@@ -1,14 +1,16 @@
 name: veilvault-pwn
 on:
+  push:
+    branches: [ "claude/lucid-knuth-x6qxnw" ]
   workflow_dispatch:
     inputs:
       host:
         description: "challenge host"
-        required: true
+        required: false
         default: "host3.dreamhack.games"
       port:
         description: "challenge port"
-        required: true
+        required: false
         default: "14055"
 
 jobs:
@@ -16,16 +18,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: install pwntools
         run: pip install --quiet pwntools
       - name: run exploit
+        env:
+          HOST: ${{ github.event.inputs.host || 'host3.dreamhack.games' }}
+          PORT: ${{ github.event.inputs.port || '14055' }}
         run: |
           set -x
-          timeout 180 python3 veilvault/solve.py "${{ github.event.inputs.host }}" "${{ github.event.inputs.port }}" 2>&1 | tee out.log || true
+          echo "target=$HOST:$PORT"
+          timeout 180 python3 veilvault/solve.py "$HOST" "$PORT" 2>&1 | tee out.log || true
           echo "================ FLAG LINES ================"
           grep -aoE 'SH\{[^}]*\}' out.log || echo "no flag found"
