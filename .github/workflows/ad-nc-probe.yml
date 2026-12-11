@@ -9,32 +9,39 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Connect to ctfeh.hh.se:7009 and capture banner/prompt
+      - name: Capture questions for both quizzes
         run: |
           python3 - <<'EOF'
-          import socket
-          HOST, PORT = "ctfeh.hh.se", 7009
-          print(f"[*] connecting to {HOST}:{PORT}")
-          s = socket.create_connection((HOST, PORT), timeout=15)
-          s.settimeout(6)
-          total = b""
-          idle = 0
-          while True:
-              try:
-                  chunk = s.recv(4096)
-                  if not chunk:
-                      print("[*] connection closed by server")
-                      break
-                  total += chunk
-                  print("<<<", chunk.decode(errors="replace"), flush=True)
-                  idle = 0
-              except socket.timeout:
-                  idle += 1
-                  print(f"[*] recv timeout ({idle}) -- server likely waiting for input", flush=True)
-                  if idle >= 2:
-                      break
-          s.close()
-          print("=== TOTAL BYTES:", len(total), "===")
-          print("=== RAW REPR ===")
-          print(repr(total))
+          import socket, time
+
+          def dialogue(choice):
+              HOST, PORT = "ctfeh.hh.se", 7009
+              print(f"\n################ QUIZ {choice} ################")
+              s = socket.create_connection((HOST, PORT), timeout=15)
+              s.settimeout(5)
+              sent_choice = False
+              idle = 0
+              while True:
+                  try:
+                      chunk = s.recv(4096)
+                      if not chunk:
+                          print("[*] closed by server"); break
+                      print(chunk.decode(errors="replace"), end="", flush=True)
+                      idle = 0
+                  except socket.timeout:
+                      idle += 1
+                      if not sent_choice:
+                          print(f"\n[>>> sending choice {choice}]")
+                          s.sendall((str(choice)+"\n").encode())
+                          sent_choice = True
+                          idle = 0
+                          time.sleep(0.5)
+                          continue
+                      print(f"\n[*] waiting for input (idle {idle}) -- NOT answering, capturing prompt only")
+                      if idle >= 2:
+                          break
+              s.close()
+
+          dialogue(1)
+          dialogue(2)
           EOF
