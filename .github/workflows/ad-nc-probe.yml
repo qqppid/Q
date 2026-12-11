@@ -20,13 +20,14 @@ jobs:
               (1, "dahlia.strand, svc_backup, svc_climate, svc_sql"),
               (2, "svc_ferrybook, Tide&Ferry2026!"),
               (3, "ext.ines.morrow, peter.fern"),
+              (4, "viola.rask, myr-orch-t01"),
+              (4, "viola.rask, myr-orch-t01.hhctf.com"),
             ],
             2: [
               (1, "nora.quill, 512"),
               (2, "svc_mosswatch, 01-04"),
-              (2, "svc_mosswatch, 01-03"),
-              (2, "svc_mosswatch, 1-4"),
-              (2, "svc_mosswatch, 1-3"),
+              (3, "basil.fenwick, GG_Server_Admins, svc_sql, myr-dc01.hhctf.com"),
+              (3, "basil.fenwick, GG_Server_Admins, svc_sql, MYR-DC01"),
             ],
           }
 
