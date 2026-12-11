@@ -21,13 +21,13 @@ jobs:
               (2, "svc_ferrybook, Tide&Ferry2026!"),
               (3, "ext.ines.morrow, peter.fern"),
               (4, "viola.rask, myr-orch-t01"),
-              (4, "viola.rask, myr-orch-t01.hhctf.com"),
+              (5, "Research-Station, 360"),
             ],
             2: [
               (1, "nora.quill, 512"),
               (2, "svc_mosswatch, 01-04"),
               (3, "basil.fenwick, GG_Server_Admins, svc_sql, myr-dc01.hhctf.com"),
-              (3, "basil.fenwick, GG_Server_Admins, svc_sql, MYR-DC01"),
+              (4, "PSO-Field-Devices, 8"),
             ],
           }
 
