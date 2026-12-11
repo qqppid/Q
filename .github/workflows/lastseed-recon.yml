@@ -51,15 +51,11 @@ jobs:
           banner = recv_until_idle(s)
           dump("BANNER", banner)
 
-          cmds = [
-              "help",
-              "list", "records", "ls", "info", "status",
-              "pubkey", "publickey", "public_key", "key", "pub",
-              "record 0", "record 1", "record 2", "record 3",
-              "record 4", "record 5", "record 6", "record 7",
-              "get 0", "show 0", "read 0", "cat 0", "sig 0", "signature 0",
-              "archive", "flag", "decrypt", "verify",
-          ]
+          cmds = ["public", "report", "status", "catalog"]
+          for i in list(range(0, 9)):
+              cmds.append(f"inspect {i}")
+              cmds.append(f"retrieve {i}")
+              cmds.append(f"verify {i}")
           for c in cmds:
               try:
                   s.sendall((c + "\n").encode())
