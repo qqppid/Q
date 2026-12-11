@@ -51,15 +51,23 @@ jobs:
           banner = recv_until_idle(s)
           dump("BANNER", banner)
 
-          # Enumerate a menu: try choices 1..9 and 0, each followed by newline.
-          for choice in ["1","2","3","4","5","6","7","8","9","0"]:
+          cmds = [
+              "help",
+              "list", "records", "ls", "info", "status",
+              "pubkey", "publickey", "public_key", "key", "pub",
+              "record 0", "record 1", "record 2", "record 3",
+              "record 4", "record 5", "record 6", "record 7",
+              "get 0", "show 0", "read 0", "cat 0", "sig 0", "signature 0",
+              "archive", "flag", "decrypt", "verify",
+          ]
+          for c in cmds:
               try:
-                  s.sendall((choice + "\n").encode())
+                  s.sendall((c + "\n").encode())
               except Exception as e:
-                  print(f"[send {choice!r} failed: {e!r}]")
+                  print(f"[send {c!r} failed: {e!r}]")
                   break
               resp = recv_until_idle(s, idle=2.0, total=10.0)
-              dump(f"AFTER SEND {choice!r}", resp)
+              dump(f"AFTER SEND {c!r}", resp)
               if b"[connection closed]" in resp:
                   break
 
