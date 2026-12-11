@@ -9,39 +9,55 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Capture questions for both quizzes
+      - name: Play answers and reveal next questions
         run: |
           python3 - <<'EOF'
           import socket, time
 
-          def dialogue(choice):
+          # ---- known-good answers per quiz (edit each round) ----
+          ANSWERS = {
+            1: [
+              "dahlia.strand, svc_backup, svc_climate, svc_sql",
+            ],
+            2: [
+              "nora.quill, primaryGroupID=512",
+            ],
+          }
+
+          def play(choice, answers):
               HOST, PORT = "ctfeh.hh.se", 7009
               print(f"\n################ QUIZ {choice} ################")
               s = socket.create_connection((HOST, PORT), timeout=15)
-              s.settimeout(5)
+              s.settimeout(2)
+              buf = b""
+              ai = 0
               sent_choice = False
               idle = 0
               while True:
                   try:
                       chunk = s.recv(4096)
                       if not chunk:
-                          print("[*] closed by server"); break
+                          print("\n[*] closed by server"); break
+                      buf += chunk
                       print(chunk.decode(errors="replace"), end="", flush=True)
                       idle = 0
                   except socket.timeout:
                       idle += 1
+                      tail = buf.decode(errors="replace")[-40:]
+                      # need to send the quiz choice first
                       if not sent_choice:
-                          print(f"\n[>>> sending choice {choice}]")
-                          s.sendall((str(choice)+"\n").encode())
-                          sent_choice = True
-                          idle = 0
-                          time.sleep(0.5)
-                          continue
-                      print(f"\n[*] waiting for input (idle {idle}) -- NOT answering, capturing prompt only")
-                      if idle >= 2:
+                          s.sendall((str(choice)+"\n").encode()); sent_choice=True; idle=0
+                          time.sleep(0.4); continue
+                      # prompt waiting for an answer
+                      if ai < len(answers):
+                          print(f"\n[>>> answer {ai+1}: {answers[ai]!r}]")
+                          s.sendall((answers[ai]+"\n").encode()); ai+=1; idle=0
+                          time.sleep(0.4); continue
+                      print(f"\n[*] no more answers queued (idle {idle}) -- capturing current prompt")
+                      if idle >= 3:
                           break
               s.close()
 
-          dialogue(1)
-          dialogue(2)
+          for q in (1,2):
+              play(q, ANSWERS[q])
           EOF
