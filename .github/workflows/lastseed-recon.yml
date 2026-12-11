@@ -1,0 +1,67 @@
+name: lastseed-recon
+on:
+  workflow_dispatch: {}
+
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe the Last Seed service
+        run: |
+          python3 - <<'EOF'
+          import socket, select, sys, time
+
+          HOST, PORT = "ctfeh.hh.se", 7006
+
+          def recv_until_idle(s, idle=3.0, total=20.0):
+              buf = b""
+              start = time.time()
+              while True:
+                  if time.time() - start > total:
+                      break
+                  r, _, _ = select.select([s], [], [], idle)
+                  if not r:
+                      break
+                  try:
+                      chunk = s.recv(65536)
+                  except Exception as e:
+                      buf += f"\n[recv error {e!r}]".encode()
+                      break
+                  if not chunk:
+                      buf += b"\n[connection closed]"
+                      break
+                  buf += chunk
+              return buf
+
+          def dump(tag, b):
+              print(f"\n===== {tag} =====")
+              print(b.decode(errors="replace"))
+              sys.stdout.flush()
+
+          try:
+              s = socket.create_connection((HOST, PORT), timeout=15)
+          except Exception as e:
+              print("CONNECT FAILED:", repr(e))
+              sys.exit(1)
+          s.setblocking(True)
+
+          banner = recv_until_idle(s)
+          dump("BANNER", banner)
+
+          # Enumerate a menu: try choices 1..9 and 0, each followed by newline.
+          for choice in ["1","2","3","4","5","6","7","8","9","0"]:
+              try:
+                  s.sendall((choice + "\n").encode())
+              except Exception as e:
+                  print(f"[send {choice!r} failed: {e!r}]")
+                  break
+              resp = recv_until_idle(s, idle=2.0, total=10.0)
+              dump(f"AFTER SEND {choice!r}", resp)
+              if b"[connection closed]" in resp:
+                  break
+
+          try:
+              s.close()
+          except Exception:
+              pass
+          EOF
