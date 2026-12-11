@@ -51,12 +51,19 @@ jobs:
           banner = recv_until_idle(s)
           dump("BANNER", banner)
 
-          cmds = ["public", "catalog"]
-          for i in range(1, 9):
-              gid = f"GH-{i:03d}"
-              cmds.append(f"inspect {gid}")
-              cmds.append(f"retrieve {gid}")
-              cmds.append(f"verify {gid}")
+          D = "5a7723aaf338ae116e9f6ac344fa279db0c3bc98d70a16615ebee09ba5202635"
+          cmds = [
+              "help", "?", "commands", "man",
+              # special / hidden archive ids
+              "inspect GH-000", "retrieve GH-000", "inspect GH-009", "retrieve GH-009",
+              "inspect ARCHIVE", "retrieve ARCHIVE", "inspect archive", "retrieve archive",
+              "inspect SEED", "retrieve SEED", "inspect FLAG", "retrieve FLAG",
+              "inspect VAULT", "retrieve VAULT", "inspect GH-17", "retrieve GH-17",
+              # possible unlock/decrypt commands
+              "decrypt", "unlock", "open", "extract", "recover", "master", "seed", "flag",
+              f"unlock {D}", f"decrypt {D}", f"open {D}", f"recover {D}", f"key {D}",
+              f"private {D}", f"privatekey {D}", f"seed {D}", f"master {D}",
+          ]
           for c in cmds:
               try:
                   s.sendall((c + "\n").encode())
