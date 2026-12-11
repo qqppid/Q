@@ -18,9 +18,13 @@ jobs:
           ANSWERS = {
             1: [
               "dahlia.strand, svc_backup, svc_climate, svc_sql",
+              "svc_ferrybook, Tide&Ferry2026!",
             ],
             2: [
-              "nora.quill, primaryGroupID=512",
+              "nora.quill, primaryGroupID, 512",
+              "nora.quill, 512",
+              "Nora Quill, primaryGroupID, 512",
+              "nora.quill, primaryGroupID 512",
             ],
           }
 
