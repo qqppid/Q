@@ -1,0 +1,65 @@
+name: phantom-abi
+
+# Dreamhack "PHANTOM ABI" (Pwnable / Crypto).
+# Run this manually (Actions tab -> phantom-abi -> Run workflow) once the
+# Dreamhack instance is started, passing the live host/port it hands out.
+# The exploit is pure Python (stdlib only), so no dependencies are installed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "Remote host"
+        required: true
+        default: "host3.dreamhack.games"
+      port:
+        description: "Remote port (from the live Dreamhack instance)"
+        required: true
+        default: "23440"
+
+jobs:
+  pwn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Probe connectivity
+        run: |
+          set -x
+          python3 - "${{ github.event.inputs.host }}" "${{ github.event.inputs.port }}" <<'EOF'
+          import socket, sys
+          host, port = sys.argv[1], int(sys.argv[2])
+          try:
+              s = socket.create_connection((host, port), timeout=10)
+              print("OPEN", host, port)
+              s.settimeout(3)
+              try:
+                  print("banner:", s.recv(4096))
+              except Exception as e:
+                  print("no immediate banner:", e)
+              s.close()
+          except Exception as e:
+              print("CLOSED", repr(e))
+          EOF
+
+      - name: Run exploit
+        env:
+          HOST: ${{ github.event.inputs.host }}
+          PORT: ${{ github.event.inputs.port }}
+        run: |
+          cd phantom-abi
+          python3 exploit.py "$HOST" "$PORT" | tee ../exploit.log
+
+      - name: Extract flag
+        if: always()
+        run: |
+          echo "---- flag search ----"
+          grep -aoE 'SH\{[^}]*\}' exploit.log || echo "no flag captured (see logs / banner above)"
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phantom-abi-log
+          path: exploit.log
+          if-no-files-found: ignore
