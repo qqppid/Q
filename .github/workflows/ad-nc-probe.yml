@@ -28,6 +28,10 @@ jobs:
               (2, "svc_mosswatch, 01-04"),
               (3, "basil.fenwick, GG_Server_Admins, svc_sql, myr-dc01.hhctf.com"),
               (4, "PSO-Field-Devices, 8"),
+              (5, "MYR-FS01, MYR-KIOSK02"),
+              (5, "MYR-FS01$, MYR-KIOSK02$"),
+              (5, "myr-fs01.hhctf.com, myr-kiosk02.hhctf.com"),
+              (5, "MYR-FS01, MYR-KIOSK02$"),
             ],
           }
 
