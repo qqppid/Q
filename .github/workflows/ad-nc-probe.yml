@@ -1,0 +1,40 @@
+name: ad-nc-probe
+on:
+  push:
+    branches: [ "claude/gallant-euler-3abu6h" ]
+    paths: [ ".github/workflows/ad-nc-probe.yml" ]
+  workflow_dispatch: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Connect to ctfeh.hh.se:7009 and capture banner/prompt
+        run: |
+          python3 - <<'EOF'
+          import socket
+          HOST, PORT = "ctfeh.hh.se", 7009
+          print(f"[*] connecting to {HOST}:{PORT}")
+          s = socket.create_connection((HOST, PORT), timeout=15)
+          s.settimeout(6)
+          total = b""
+          idle = 0
+          while True:
+              try:
+                  chunk = s.recv(4096)
+                  if not chunk:
+                      print("[*] connection closed by server")
+                      break
+                  total += chunk
+                  print("<<<", chunk.decode(errors="replace"), flush=True)
+                  idle = 0
+              except socket.timeout:
+                  idle += 1
+                  print(f"[*] recv timeout ({idle}) -- server likely waiting for input", flush=True)
+                  if idle >= 2:
+                      break
+          s.close()
+          print("=== TOTAL BYTES:", len(total), "===")
+          print("=== RAW REPR ===")
+          print(repr(total))
+          EOF
