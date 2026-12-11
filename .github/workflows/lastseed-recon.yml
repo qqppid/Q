@@ -1,5 +1,8 @@
 name: lastseed-recon
 on:
+  push:
+    branches: [claude/epic-johnson-5uj2hb]
+    paths: ['.github/workflows/lastseed-recon.yml']
   workflow_dispatch: {}
 
 jobs:
