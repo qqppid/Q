@@ -9,55 +9,65 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Play answers and reveal next questions
+      - name: Play answers (per-question candidates) and reveal next
         run: |
           python3 - <<'EOF'
-          import socket, time
+          import socket, time, re
 
-          # ---- known-good answers per quiz (edit each round) ----
+          # (question_index, answer_text) ; multiple candidates per index tried in order while on that question
           ANSWERS = {
             1: [
-              "dahlia.strand, svc_backup, svc_climate, svc_sql",
-              "svc_ferrybook, Tide&Ferry2026!",
+              (1, "dahlia.strand, svc_backup, svc_climate, svc_sql"),
+              (2, "svc_ferrybook, Tide&Ferry2026!"),
+              (3, "ext.ines.morrow, peter.fern"),
             ],
             2: [
-              "nora.quill, primaryGroupID, 512",
-              "nora.quill, 512",
-              "Nora Quill, primaryGroupID, 512",
-              "nora.quill, primaryGroupID 512",
+              (1, "nora.quill, 512"),
+              (2, "svc_mosswatch, 01-04"),
+              (2, "svc_mosswatch, 01-03"),
+              (2, "svc_mosswatch, 1-4"),
+              (2, "svc_mosswatch, 1-3"),
             ],
           }
+
+          qre = re.compile(r"\[(\d+)/5\]")
 
           def play(choice, answers):
               HOST, PORT = "ctfeh.hh.se", 7009
               print(f"\n################ QUIZ {choice} ################")
               s = socket.create_connection((HOST, PORT), timeout=15)
               s.settimeout(2)
-              buf = b""
-              ai = 0
+              buf = ""
+              used = [False]*len(answers)
               sent_choice = False
               idle = 0
+              curq = None
               while True:
                   try:
                       chunk = s.recv(4096)
                       if not chunk:
                           print("\n[*] closed by server"); break
-                      buf += chunk
-                      print(chunk.decode(errors="replace"), end="", flush=True)
+                      t = chunk.decode(errors="replace")
+                      buf += t
+                      print(t, end="", flush=True)
+                      m = qre.findall(buf)
+                      if m: curq = int(m[-1])
                       idle = 0
                   except socket.timeout:
                       idle += 1
-                      tail = buf.decode(errors="replace")[-40:]
-                      # need to send the quiz choice first
                       if not sent_choice:
                           s.sendall((str(choice)+"\n").encode()); sent_choice=True; idle=0
                           time.sleep(0.4); continue
-                      # prompt waiting for an answer
-                      if ai < len(answers):
-                          print(f"\n[>>> answer {ai+1}: {answers[ai]!r}]")
-                          s.sendall((answers[ai]+"\n").encode()); ai+=1; idle=0
+                      # find next unused candidate for current question
+                      nexti = None
+                      for i,(qi,txt) in enumerate(answers):
+                          if not used[i] and qi == curq:
+                              nexti = i; break
+                      if nexti is not None:
+                          print(f"\n[>>> Q{curq} answer: {answers[nexti][1]!r}]")
+                          s.sendall((answers[nexti][1]+"\n").encode()); used[nexti]=True; idle=0
                           time.sleep(0.4); continue
-                      print(f"\n[*] no more answers queued (idle {idle}) -- capturing current prompt")
+                      print(f"\n[*] no candidate for Q{curq} (idle {idle}) -- capturing prompt")
                       if idle >= 3:
                           break
               s.close()
