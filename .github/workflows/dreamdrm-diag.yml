@@ -1,0 +1,25 @@
+name: dreamdrm-diag
+
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        required: true
+        type: string
+        default: "host3.dreamhack.games"
+      port:
+        required: true
+        type: string
+        default: "8432"
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run diagnostics
+        run: |
+          python3 dreamdrm/diag.py --host "${{ inputs.host }}" --port "${{ inputs.port }}"
